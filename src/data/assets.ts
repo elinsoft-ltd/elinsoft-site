@@ -30,7 +30,7 @@ export interface BookCover extends Art {
 
 export const dinoIconArt: Art = {
   src: dinoIcon,
-  alt: 'Dino, a smiling green dinosaur with round glasses and an orange crest, holding a blue book, on a pink background',
+  alt: 'Dino, a smiling green dinosaur in round glasses and a striped nightcap, holding a purple book with a star, sitting on clouds in front of a full moon',
 };
 
 export const rtstIconArt: Art = {

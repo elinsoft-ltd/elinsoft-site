@@ -70,7 +70,7 @@ lookup 6825053435 (GB) gives "Dino: Kids Books & Stories":
 
 Assets (read with `git -C D:\ReadTheStupidText show origin/main:<path>`, never from the primary checkout's files):
 
-- Dino app icon / character: R `src/Dino/DinoReader.App/Resources/Images/dino_icon.png` (512 x 512 RGBA).
+- Dino app icon / character: R `src/Dino/DinoReader.App/Resources/Images/dino_icon.png` (512 x 512 RGB, the new night-sky icon from Slice 498 in the ReadTheStupidText repo).
 - Read The Stupid Text app icon: R `src/Rtst/ReadTheStupidText.App/Assets/Square150x150Logo.scale-200.png` (300 x 300).
 - Covers (896 x 1200, 3:4): R `content/dino/<stem>/cover.jpg` for `x-marks-the-treasure`, `love-from-seagull-island`,
   `freddy-and-the-slipper` (the third tile "Dino Reader books": Freddy is the first book of the "Dino Stories" KDP
