@@ -42,7 +42,7 @@ To move the smiley on the "i" of the wordmark, set `--smiley-y` (and `--smiley-s
 
 ## Deploy: Cloudflare Worker (static assets) via Workers Builds
 
-The site is the static-assets-only Worker `elinsoft-site` (`wrangler.jsonc`). Cloudflare Workers Builds is connected to this repository: every merge to `main` runs `npm run build` then `npx wrangler deploy`. Never deploy from a shell.
+The site is the static-assets-only Worker `elinsoft-site` (`wrangler.jsonc`). Cloudflare Workers Builds is connected to this repository: every merge to `main` runs `npx wrangler deploy`, which first runs `build.command` (`npm run build`) from `wrangler.jsonc`. Keep the dashboard's build command empty (it would build twice) and the build step in `wrangler.jsonc`: reconnecting Workers Builds resets the dashboard settings. PR branches get a preview build (`npx wrangler preview`, needs the `previews` block). Never deploy from a shell.
 
 - `wrangler.jsonc` serves `dist/` and uses `404.html` for unknown paths; the default `html_handling` (`auto-trailing-slash`) serves `dino.html` at `/dino`. `workers_dev` and `preview_urls` are off on purpose, so the site lives only on its own domain.
 - Custom Domains `elinsoft.co.uk` and `www.elinsoft.co.uk` are declared in `wrangler.jsonc`; the deploy creates their DNS records.

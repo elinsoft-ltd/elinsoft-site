@@ -32,7 +32,7 @@ Audit of the live site (2026-11-26, read with curl): every page has a title, des
 
 - `src/data/seo.ts`: Organization, WebSite and the two app objects, built from `links.ts`; `ldJson()` escapes `<` as `<`; `postalAddress()` throws at build time unless the registered office has exactly 3 parts.
 - `src/pages/sitemap.xml.ts`, `public/robots.txt`, Layout props `ogImage` / `ogImageAlt` / `jsonLd`, `og:locale`, image alt tags.
-- `public/og-dino.png` (1200x630, 294 KB) from `npm run icons`: Dino icon, "Dino: Kids Books & Stories", X Marks the Treasure! cover.
+- `public/og-dino.png` (1200x630, 93,293 bytes, 256-colour palette) from `npm run icons`: Dino icon, "Dino: Kids Books & Stories", X Marks the Treasure! cover.
 - Judgement calls: `applicationCategory` EducationalApplication (Dino) and UtilitiesApplication (Read The Stupid Text); Read The Stupid Text's `url` is the home page (it has no page of its own); the 404 page carries the Organization block too.
 
 ## From review

@@ -1,9 +1,15 @@
 {
   // Static-assets-only Worker: Cloudflare serves dist/ directly, so public/_headers applies.
-  // Deployed only by Workers Builds on a merge to main (build: npm run build, deploy: npx wrangler deploy).
+  // Deployed only by Workers Builds on a merge to main (deploy: npx wrangler deploy). The build
+  // step lives here, not in the dashboard: a Workers Builds reconnect blanks the dashboard's
+  // build command (2026-12-02), and wrangler deploy / wrangler preview run build.command first.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "elinsoft-site",
   "compatibility_date": "2026-11-25",
+  "build": { "command": "npm run build" },
+  // Workers Builds runs `npx wrangler preview` on PR branches; it needs this block (may be empty).
+  // Previews never take over the custom domains below.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",

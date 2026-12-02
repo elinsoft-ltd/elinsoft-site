@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import opentype from 'opentype.js';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -170,5 +171,7 @@ writeFileSync(join(publicDir, 'favicon.svg'), faviconSvg());
 writeFileSync(join(publicDir, 'favicon-32.png'), renderPng(faviconSvg(), 32));
 writeFileSync(join(publicDir, 'apple-touch-icon.png'), renderPng(appleTouchSvg(), 180));
 writeFileSync(join(publicDir, 'og.png'), renderPng(ogSvg(), 1200));
-writeFileSync(join(publicDir, 'og-dino.png'), renderPng(ogDinoSvg(), 1200));
+// The cover and icon are photo-like, so the raw PNG is large; a 256-colour palette keeps it under the 300 KB limit (Slice 03).
+const ogDinoPng = await sharp(renderPng(ogDinoSvg(), 1200)).png({ palette: true, quality: 100, colours: 256, effort: 10, compressionLevel: 9 }).toBuffer();
+writeFileSync(join(publicDir, 'og-dino.png'), ogDinoPng);
 console.log('Icons written to public/');

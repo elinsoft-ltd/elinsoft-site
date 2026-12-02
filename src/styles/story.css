@@ -813,7 +813,11 @@ html.story--animated .avatar__rec {
 
 /* Scene 6 */
 
-/* Scene 1: the real Dino icon takes the book's place beside the moon. */
+/* Scene 1: the real Dino icon takes the book's place. It has its own moon, so the CSS moon disc is hidden here; the stars stay. */
+.scene--1 .moon__disc {
+  display: none;
+}
+
 .scene--1 .dino-mark img {
   width: calc(var(--bw) * 1.3);
   height: auto;
