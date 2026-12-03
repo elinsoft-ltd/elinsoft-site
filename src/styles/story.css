@@ -1088,6 +1088,16 @@ button.trailer__poster:hover .trailer__play {
   color: #fff;
 }
 
+.get__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.get__credit a:hover {
+  color: var(--sun);
+}
+
 @media (min-width: 640px) {
   .paper {
     padding: 36px 40px 40px;
