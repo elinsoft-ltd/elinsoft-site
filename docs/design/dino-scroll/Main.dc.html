@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dino — scroll story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,700&amp;family=Inter:wght@400;500;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFC22E}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; background: {{bg}}; transition: background 0.6s ease">
+
+  <!-- Scroll track: the stage stays pinned while this scrolls -->
+  <div ref="{{setTrack}}" style="height: 700vh; position: relative">
+    <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; color: {{fg}}; transition: color 0.6s ease">
+
+      <!-- Top bar -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 20px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-10 32 32)"><circle cx="32" cy="32" r="29" fill="#7B4DFF"></circle><text x="28" y="44" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="34" fill="#FFFFFF">E</text><circle cx="47" cy="40" r="4.5" fill="#FFC22E"></circle></g></svg>
+          <span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Dino</span>
+        </div>
+        <a href="#get" style="text-decoration: none; background: #FFC22E; color: #14161B; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Get the app</a>
+      </div>
+
+      <!-- Moon -->
+      <div aria-hidden="true" style="position: absolute; right: 12%; top: 14%; width: 110px; height: 110px; border-radius: 50%; background: #FFC22E; box-shadow: 0 0 80px #FFC22E; opacity: {{moonOp}}"></div>
+
+      <!-- Layout: visual + captions -->
+      <div style="position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 96px 48px 48px; box-sizing: border-box">
+
+        <!-- Visual -->
+        <div style="flex: 1 1 420px; height: 420px; position: relative; max-width: 620px">
+
+          <!-- Closed book -->
+          <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 170px; height: 220px; margin: -110px 0 0 -85px; border-radius: 10px 18px 18px 10px; background: #7B4DFF; box-shadow: inset 14px 0 0 #5E34E0; opacity: {{closedOp}}; transform: scale({{closedScale}}); display: flex; align-items: center; justify-content: center">
+            <svg width="70" height="70" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FF4FA3"></circle><circle cx="8.5" cy="10" r="1.7" fill="#FFFFFF"></circle><circle cx="15.5" cy="10" r="1.7" fill="#FFFFFF"></circle><path d="M7.5 14 Q12 18.5 16.5 14" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+          </div>
+
+          <!-- Open book -->
+          <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 340px; height: 230px; margin: -115px 0 0 -170px; opacity: {{openOp}}; transform: translateX({{bookX}}px) scale({{bookScale}})">
+            <div style="position: absolute; left: 0; top: 0; width: 170px; height: 230px; background: #FFFDF9; border-radius: 12px 0 0 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); box-sizing: border-box; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+              <div style="height: 110px; border-radius: 8px; background: #FFE8F3"></div>
+              <div style="height: 8px; width: 80%; border-radius: 4px; background: #E6DFF5"></div>
+              <div style="height: 8px; width: 60%; border-radius: 4px; background: #E6DFF5"></div>
+            </div>
+            <div style="position: absolute; left: 170px; top: 0; width: 170px; height: 230px; background: #FFFDF9; border-radius: 0 12px 12px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.25); box-sizing: border-box; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+              <div style="height: 8px; width: 90%; border-radius: 4px; background: #E6DFF5"></div>
+              <div style="height: 8px; width: 70%; border-radius: 4px; background: #E6DFF5"></div>
+              <div style="height: 8px; width: 85%; border-radius: 4px; background: #E6DFF5"></div>
+              <div style="height: 110px; border-radius: 8px; background: #E1F6FA; margin-top: auto"></div>
+            </div>
+            <!-- Turning page -->
+            <div style="position: absolute; left: 170px; top: 0; width: 170px; height: 230px; background: #FFF4DA; border-radius: 0 12px 12px 0; transform-origin: left center; transform: scaleX({{flip}}); opacity: {{flipOp}}"></div>
+
+            <!-- Sound waves -->
+            <svg width="120" height="200" viewBox="0 0 60 100" aria-hidden="true" style="position: absolute; left: 350px; top: 15px; opacity: {{waveOp}}; transform: scale({{wavePulse}}); transform-origin: left center">
+              <path d="M8 35 Q18 50 8 65" stroke="{{waveColor}}" stroke-width="5" fill="none" stroke-linecap="round"></path>
+              <path d="M22 22 Q40 50 22 78" stroke="{{waveColor}}" stroke-width="5" fill="none" stroke-linecap="round"></path>
+              <path d="M36 9 Q62 50 36 91" stroke="{{waveColor}}" stroke-width="5" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <!-- Grandma, far away -->
+          <div aria-hidden="true" style="position: absolute; left: 0; top: 50%; margin-top: -70px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: {{gOp}}; transform: translateX({{gX}}px)">
+            <div style="width: 110px; height: 110px; border-radius: 50%; background: #FF4FA3; display: flex; align-items: center; justify-content: center">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+            </div>
+            <div style="font-weight: 600; font-size: 15px; color: #14161B">Grandma, recording</div>
+          </div>
+
+          <!-- Devices -->
+          <div style="position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 28px; padding-top: 80px; box-sizing: border-box">
+            <sc-for list="{{devices}}" as="d" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: {{d.op}}; transform: translateY({{d.y}}px)">
+                <div style="width: {{d.w}}px; height: {{d.h}}px; border-radius: {{d.r}}px; background: #14161B; padding: 8px; box-sizing: border-box">
+                  <div style="width: 100%; height: 100%; border-radius: {{d.ir}}px; background: {{d.screen}}"></div>
+                </div>
+                <div style="font-size: 14px; font-weight: 600; color: #14161B">{{d.name}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Captions -->
+        <div style="flex: 1 1 380px; max-width: 520px; height: 260px; position: relative">
+          <sc-for list="{{captions}}" as="c" hint-placeholder-count="6">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; opacity: {{c.op}}; transform: translateY({{c.y}}px)">
+              <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">{{c.title}}</h2>
+              <p style="margin: 0; font-size: 20px; line-height: 1.5; opacity: 0.85">{{c.text}}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- Progress dots -->
+      <div aria-hidden="true" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{dots}}" as="dot" hint-placeholder-count="6">
+          <div style="width: 10px; height: {{dot.h}}px; border-radius: 5px; background: {{fg}}; opacity: {{dot.op}}; transition: height 0.3s"></div>
+        </sc-for>
+      </div>
+
+      <!-- Scroll hint -->
+      <div style="position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 14px; opacity: {{hintOp}}">Scroll to start the story</div>
+    </div>
+  </div>
+
+  <!-- Trailer -->
+  <div style="background: #1B1530; color: #FFFFFF">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 48px; letter-spacing: -0.02em">See Dino in action<span style="color: #FF4FA3">.</span></h2>
+      <div style="aspect-ratio: 16 / 9; width: 100%; border-radius: 28px; background: #2A1F4D; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
+        <div aria-hidden="true" style="position: absolute; left: 6%; top: 10%; width: 120px; height: 120px; border-radius: 50%; background: #7B4DFF; opacity: 0.5"></div>
+        <div aria-hidden="true" style="position: absolute; right: 8%; bottom: 12%; width: 180px; height: 180px; border-radius: 50%; background: #FF4FA3; opacity: 0.35"></div>
+        <button type="button" aria-label="Play the Dino trailer" style="position: relative; width: 112px; height: 112px; border-radius: 50%; border: none; background: #FFC22E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#14161B"></path></svg>
+        </button>
+        <div style="position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: #C9CBD2; font-size: 15px">[Trailer video — about 30–60 seconds]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ending: download -->
+  <div id="get" style="background: #7B4DFF; color: #FFFFFF">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 120px 32px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+      <svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-10 32 32)"><circle cx="32" cy="32" r="29" fill="#FF4FA3"></circle><text x="28" y="44" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="34" fill="#FFFFFF">E</text><circle cx="47" cy="40" r="4.5" fill="#FFC22E"></circle></g></svg>
+      <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em">Dino: Kids Books &amp; Stories</h2>
+      <p style="margin: 0; font-size: 22px; color: #EDE6FF">Bedtime Tales in Your Voice</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+        <a href="#" style="text-decoration: none; background: #14161B; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 14px">Download on the App Store</a>
+        <a href="#" style="text-decoration: none; background: #14161B; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 14px">Get it on Google Play</a>
+        <a href="#" style="text-decoration: none; background: #14161B; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 14px">Get it from Microsoft</a>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #EDE6FF">Also plays on Sonos speakers. Alexa coming soon.</p>
+
+      <!-- Paperbacks -->
+      <div style="margin-top: 24px; width: 100%; max-width: 760px; background: #FFFDF9; color: #14161B; border-radius: 28px; padding: 36px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; text-align: left">
+        <div aria-hidden="true" style="display: flex; gap: 10px; flex-shrink: 0">
+          <div style="width: 64px; height: 84px; border-radius: 4px 8px 8px 4px; background: #FF4FA3; box-shadow: inset 6px 0 0 #E0388A"></div>
+          <div style="width: 64px; height: 84px; border-radius: 4px 8px 8px 4px; background: #2F6BFF; box-shadow: inset 6px 0 0 #1F52D6; margin-top: 10px"></div>
+          <div style="width: 64px; height: 84px; border-radius: 4px 8px 8px 4px; background: #FFC22E; box-shadow: inset 6px 0 0 #E0A410"></div>
+        </div>
+        <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 30px; line-height: 1.1">Prefer real paper?</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #4A4F59">The same stories are printed as picture books you can hold, for bedtime without a screen.</p>
+        </div>
+        <a href="#" style="text-decoration: none; background: #7B4DFF; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">Buy the paperbacks</a>
+      </div>
+
+      <p style="margin: 0; font-size: 13px; color: #D9CCFF">Made by Elinsoft · ELINSOFT LTD, company number 17597904</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = { p: 0 };
+  this.track = null;
+  this.setTrack = (el) => { this.track = el; };
+  this.onScroll = () => {
+    if (!this.track) return;
+    const r = this.track.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const total = Math.max(1, r.height - vh);
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    if (Math.abs(p - this.state.p) > 0.001) this.setState({ p });
+  };
+}
+componentDidMount() {
+  document.addEventListener('scroll', this.onScroll, true);
+  window.addEventListener('resize', this.onScroll);
+  this.onScroll();
+}
+componentWillUnmount() {
+  document.removeEventListener('scroll', this.onScroll, true);
+  window.removeEventListener('resize', this.onScroll);
+}
+renderVals() {
+  const c = (x) => Math.min(1, Math.max(0, x));
+  const s = this.state.p * 6;
+  const scene = Math.min(5, Math.floor(s));
+  const bgs = ['#1B1530', '#2A1F4D', '#3B2A6B', '#FFE8F3', '#E1F6FA', '#7B4DFF'];
+  const fgs = ['#FFFFFF', '#FFFFFF', '#FFFFFF', '#14161B', '#14161B', '#FFFFFF'];
+  const open = c((s - 0.6) * 2);
+  const t1 = c(s - 1.1);
+  const devicesIn = c((s - 3.9) * 3);
+  const caps = [
+    ['It’s bedtime.', 'The lights go down. The stories come out.'],
+    ['A book opens.', 'Illustrated picture books, page by page.'],
+    ['And it reads aloud.', 'A warm voice for every page, every night.'],
+    ['Or in Grandma’s voice.', 'Record your family once — they read every night, from anywhere.'],
+    ['On every screen at home.', 'iPhone, iPad, Android, Windows and Sonos.'],
+    ['Bedtime Tales in Your Voice.', 'On screen, or as a real book on the shelf. Keep scrolling.']
+  ];
+  const captions = caps.map(([title, text], i) => {
+    const d = s - (i + 0.5);
+    const op = i === 5 ? c(1 - Math.max(0, -d) * 1.8) : c(1 - Math.abs(d) * 1.8);
+    return { title, text, op, y: Math.round(d * -30) };
+  });
+  const dev = [
+    { name: 'iPhone', w: 70, h: 140, r: 16, ir: 10, screen: '#7B4DFF' },
+    { name: 'iPad', w: 130, h: 170, r: 16, ir: 8, screen: '#FF4FA3' },
+    { name: 'Windows', w: 200, h: 130, r: 10, ir: 4, screen: '#2F6BFF' },
+    { name: 'Sonos', w: 70, h: 120, r: 22, ir: 18, screen: '#3A3D46' }
+  ];
+  const devices = dev.map((d, k) => {
+    const op = Math.min(c((s - 4 - k * 0.15) * 3), c((5.3 - s) * 3));
+    return { ...d, op, y: Math.round((1 - op) * 40) };
+  });
+  const dots = caps.map((_, i) => ({ h: i === scene ? 28 : 10, op: i === scene ? 1 : 0.35 }));
+  return {
+    setTrack: this.setTrack,
+    bg: bgs[scene],
+    fg: fgs[scene],
+    moonOp: c(1 - s * 1.4),
+    hintOp: c(1 - s * 3),
+    closedOp: c(1 - open * 1.6),
+    closedScale: 0.9 + c(s * 2) * 0.1,
+    openOp: Math.min(open, c((4.2 - s) * 2.5)),
+    bookX: Math.round(c((s - 2.9) * 2) * 60 * (s < 4 ? 1 : 1)),
+    bookScale: (0.85 + open * 0.15) * (1 - devicesIn * 0.2),
+    flip: (1 - 2 * t1).toFixed(3),
+    flipOp: s > 1.05 && s < 2.15 ? 1 : 0,
+    waveOp: Math.min(c((s - 2) * 2), c((4.2 - s) * 2.5)),
+    wavePulse: (1 + 0.06 * Math.sin(s * 14)).toFixed(3),
+    waveColor: s >= 3 ? '#FF4FA3' : '#7FB0FF',
+    gOp: Math.min(c((s - 3) * 2), c((4.1 - s) * 3)),
+    gX: Math.round((1 - c((s - 3) * 2)) * -140),
+    captions,
+    devices,
+    dots
+  };
+}
+}
+</script>
+</body>
+</html>

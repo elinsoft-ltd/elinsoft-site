@@ -29,11 +29,44 @@ export const rtstStores: RtstStores = {
   googlePlay: 'https://play.google.com/store/apps/details?id=uk.sirous.readthestupidtext',
 };
 
-// TODO(owner): Amazon link for the Dino paperbacks. No title is on Amazon yet (the KDP drafts are not saved), so there is no link to read. Until set, the button reads "Paperbacks coming soon" and is not a link.
-export const paperbacksUrl: Url = null;
+/**
+ * Amazon ASINs of the three paperbacks (given by the owner, 2026-12-03). The page links to
+ * https://www.amazon.co.uk/dp/ASIN and a small script swaps the domain for the visitor's region.
+ * A `null` ASIN renders a muted "Coming soon" span instead of a link.
+ */
+export interface PaperbackAsins {
+  loveFromSeagullIsland: string | null;
+  xMarksTheTreasure: string | null;
+  freddyAndTheSlipper: string | null;
+}
 
-// TODO(owner): YouTube video ID of the Dino trailer (only the ID, for example "abc123XYZ_-", not the full URL). No trailer video is uploaded yet; until then the poster says "Trailer coming soon".
-export const trailerYouTubeId: string | null = null;
+export const paperbackAsins: PaperbackAsins = {
+  loveFromSeagullIsland: 'B0HT8BVMC6',
+  xMarksTheTreasure: 'B0HT8CR9GK',
+  freddyAndTheSlipper: 'B0HTBXKHKV',
+};
+
+/**
+ * "For parents" facts on /dino. Each is `null` until the owner supplies the true wording; never guess a value and never
+ * write "no tracking". In dev a `null` shows a dashed "[FILL IN]" marker; in a production build its row is left out.
+ */
+export interface DinoParentFacts {
+  ageRange: string | null;
+  ads: string | null;
+  inAppPurchases: string | null;
+  dataSent: string | null;
+}
+
+export const dinoParentFacts: DinoParentFacts = {
+  // TODO(owner): the age range Dino is made for, as it is on the store listings (for example "Ages 3 to 7").
+  ageRange: null,
+  // TODO(owner): whether the app shows ads, in one plain sentence that matches the store listings.
+  ads: null,
+  // TODO(owner): whether the app has in-app purchases, in one plain sentence that matches the store listings.
+  inAppPurchases: null,
+  // TODO(owner): what data the app sends off the device, taken from the privacy policy and the store data-safety answers.
+  dataSent: null,
+};
 
 /** Google Analytics 4 measurement ID (property "elinsoft.co.uk"). Loaded only after the visitor accepts analytics. */
 export const gaMeasurementId = 'G-RC7G1W7KSS';

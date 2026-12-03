@@ -48,6 +48,10 @@
   .consent__text a {
     color: var(--purple-text);
     text-underline-offset: 3px;
+    /* 44px tap target; the negative margin gives the height back so the banner looks the same. */
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
   }
 
   .consent__actions {

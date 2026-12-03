@@ -6,8 +6,10 @@ interface Props {
   app: 'dino' | 'rtst';
   /** "light" = white buttons for dark panels, "dark" = ink buttons for light cards. */
   tone?: 'light' | 'dark';
+  /** Opt in to the black 48px/52px badge look used on /dino. Off everywhere else (the home page keeps its own look). */
+  badges?: boolean;
 }
-const { app, tone = 'dark' } = Astro.props;
+const { app, tone = 'dark', badges = false } = Astro.props;
 
 interface Item {
   small: string;
@@ -27,7 +29,12 @@ const rtstItems: Item[] = [
 const items = app === 'dino' ? dinoItems : rtstItems;
 ---
 
-<ul class:list={['stores', `stores--${tone}`]}>
+{/*
+  TODO(owner): no official store badge artwork exists in this repo yet. Add Apple's "Download on the App Store", Google
+  Play's "Get it on Google Play" and Microsoft's "Get it from Microsoft" SVGs under src/assets/badges/ and swap them in
+  here (48px tall on phones, 52px from 768px). Never redraw a logo.
+*/}
+<ul class:list={['stores', `stores--${tone}`, badges && 'stores--dino']} aria-label={badges ? 'Download Dino' : undefined}>
   {
     items.map((item) => (
       <li>
@@ -106,6 +113,106 @@ const items = app === 'dino' ? dinoItems : rtstItems;
 
   .store--off {
     cursor: default;
+  }
+
+  /* Dino's badges: three on one row at 390px, 48px tall on phones and 52px from 768px. */
+  .stores--dino {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .stores--dino li {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .stores--dino .store {
+    display: flex;
+    min-height: 48px;
+    padding: 6px 7px;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 10px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #a6a6a6;
+  }
+
+  /* The small line is decorative; the link text still reads as one complete name ("Download on the App Store"). */
+  .stores--dino .store__small {
+    font-size: 0.75rem;
+  }
+
+  /* On phones the small line is visually hidden (it stays in the accessible name) so the label can be 16px in a 48px badge. */
+  @media (max-width: 767px) {
+    .stores--dino .store:not(.store--off) .store__small {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .stores--dino .store {
+      position: relative;
+    }
+  }
+
+  .stores--dino .store__name {
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .stores--dino .store--off {
+    /* A dark fill keeps the text at 4.5:1 or better on both the night hero and the purple final panel. */
+    background: rgba(27, 21, 48, 0.7);
+    border: 1.5px dashed rgba(255, 255, 255, 0.55);
+    color: #fff;
+  }
+
+  .stores--dino.stores--dark .store--off {
+    background: rgba(20, 22, 27, 0.06);
+    border-color: rgba(20, 22, 27, 0.35);
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 768px) {
+    .stores--dino {
+      gap: 8px;
+    }
+
+    .stores--dino li {
+      flex: 0 0 auto;
+    }
+
+    .stores--dino .store {
+      min-width: 164px;
+      min-height: 52px;
+    }
+  }
+
+  /* The /dino badges lift with transform only: no box-shadow change, and no motion at all unless motion is welcome. */
+  .stores--dino .store,
+  .stores--dino a.store:hover {
+    transition: none;
+    box-shadow: none;
+  }
+
+  .stores--dino a.store:hover {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stores--dino .store {
+      transition: transform 0.18s ease;
+    }
+
+    .stores--dino a.store:hover {
+      transform: translateY(-2px);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

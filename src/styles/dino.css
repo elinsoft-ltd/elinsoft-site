@@ -1,0 +1,798 @@
+/*
+  /dino: a normal scrolling page. Phone first, two columns from 768px (look from docs/design/dino-scroll/).
+  Nothing here pins, snaps or takes over the scroll. The only sticky element is the phone-only "Get Dino" bar.
+  Motion is decorative only (transform and opacity, never text) and sits inside prefers-reduced-motion: no-preference.
+*/
+
+.page-dino main {
+  font-size: 1.0625rem;
+  overflow-x: clip;
+}
+
+.page-dino [hidden] {
+  display: none !important;
+}
+
+.page-dino .wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.page-dino .sec {
+  padding-block: 64px;
+}
+
+.page-dino .h2 {
+  font-size: 34px;
+  margin-top: 8px;
+}
+
+.page-dino .sub {
+  margin-top: 12px;
+  max-width: 36em;
+  color: var(--ink-soft);
+}
+
+.eyebrow--pink {
+  color: #a3155f;
+}
+
+.eyebrow--purple {
+  color: var(--purple-text);
+}
+
+.eyebrow--teal {
+  color: #07617a;
+}
+
+.eyebrow--amber {
+  color: #8a5a00;
+}
+
+.on-dark .stop {
+  color: var(--pink);
+}
+
+/* Device frame around a screenshot */
+
+.device {
+  padding: 8px;
+  border-radius: 34px;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -28px rgba(20, 22, 27, 0.6);
+}
+
+.device img {
+  width: 100%;
+  height: auto;
+  border-radius: 27px;
+}
+
+.device--wide {
+  border-radius: 20px;
+}
+
+.device--wide img {
+  border-radius: 12px;
+}
+
+/* 1. Hero */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 0;
+  background: var(--night);
+  color: #fff;
+}
+
+.hero__grid {
+  display: grid;
+  gap: 12px;
+}
+
+.hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__brand-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.hero__brand-sub {
+  font-size: 16px;
+  color: #cfc8ee;
+}
+
+.hero__title {
+  margin-top: 16px;
+  font-size: 30px;
+}
+
+.hero__lead {
+  margin-top: 10px;
+  color: #dcd6f5;
+}
+
+.hero .stores {
+  margin-top: 16px;
+}
+
+.hero__art {
+  position: relative;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero__moon {
+  position: absolute;
+  right: 6%;
+  top: 6px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 70px rgba(255, 194, 46, 0.65);
+}
+
+.hero__stars {
+  position: absolute;
+  left: 4%;
+  top: 0;
+  width: 120px;
+  height: 90px;
+}
+
+.hero__cover {
+  position: absolute;
+  top: 44px;
+  left: calc(50% - 150px);
+  width: 108px;
+}
+
+.hero__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px 12px 12px 6px;
+  transform: rotate(-9deg);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7);
+}
+
+.hero__phone {
+  position: relative;
+  width: 186px;
+  margin-top: 12px;
+}
+
+/* 2. Hear it */
+
+.hear {
+  background: var(--blush);
+}
+
+.hear__card {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.hear__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hear__top img {
+  width: 92px;
+  height: auto;
+  flex: none;
+  border-radius: 4px 8px 8px 4px;
+}
+
+.hear__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.hear__meta,
+.hear__note {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.hear__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hear__controls audio {
+  width: 100%;
+}
+
+.play {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 22px 8px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  text-align: left;
+  cursor: pointer;
+  --focus: var(--ink);
+}
+
+.play__dot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.play__pause,
+.play[aria-pressed='true'] .play__play {
+  display: none;
+}
+
+.play[aria-pressed='true'] .play__pause {
+  display: block;
+}
+
+.play__time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #d7d9df;
+}
+
+.play:focus-visible {
+  outline-color: var(--purple-text);
+}
+
+/* 3. How it works */
+
+.steps {
+  display: grid;
+  gap: 56px;
+  margin-top: 40px;
+}
+
+.step {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.step__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--purple);
+  /* Darker ink on the brand purple fill would lose the white-on-purple look, so the number stays white and bold (large text). */
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.step h3 {
+  font-size: 26px;
+}
+
+.step p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.step__shot {
+  justify-self: center;
+}
+
+.step__shot--phone {
+  width: 220px;
+}
+
+.step__shot--wide {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* 4. Screenshots */
+
+.gallery {
+  background: var(--aqua);
+}
+
+.swipe-hint {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.gal-scroll {
+  margin-top: 28px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.gal {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 6px 20px 24px;
+}
+
+.gal li {
+  flex: 0 0 auto;
+}
+
+.gal__phone {
+  width: 200px;
+}
+
+.gal__wide {
+  width: 300px;
+}
+
+.gal figcaption {
+  max-width: 300px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* 5. For parents */
+
+.parents {
+  background: var(--lilac);
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+.fact {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.fact dt {
+  font-weight: 700;
+}
+
+.fact dd {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+/* Dev builds only: a fact the owner has not supplied yet. A production build leaves that row out. */
+.fill {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1.5px dashed #b37a00;
+  border-radius: 8px;
+  background: var(--cream);
+  color: #5c3d00;
+  font-weight: 600;
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  color: var(--purple-text);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* 6. Paperbacks */
+
+.paper-card {
+  display: grid;
+  gap: 28px;
+  padding: 28px 20px;
+  border-radius: 28px;
+  background: var(--cream);
+}
+
+.paper-card h2 {
+  margin-top: 8px;
+  font-size: 30px;
+}
+
+.paper-card p:not(.eyebrow) {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.books {
+  display: grid;
+  gap: 16px;
+}
+
+.book {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.book img {
+  width: 84px;
+  height: auto;
+  flex: none;
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: 0 14px 26px -16px rgba(20, 22, 27, 0.55);
+}
+
+.book__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.book h3 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.paperbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--purple);
+  /* White on the brand purple is 4.5:1 at this bold weight; the fill stays the brand colour. */
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.paperbtn--off {
+  border: 1.5px dashed rgba(20, 22, 27, 0.35);
+  background: rgba(20, 22, 27, 0.06);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* Sticky "Get Dino" bar, phones only. It is the last child of the wrapper holding sections 2 to 6, so it never shows
+   over the hero and it settles above the final CTA instead of covering it. */
+
+.getbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--night);
+  color: #fff;
+}
+
+.getbar__text {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.getbar__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* 7. Final call to action */
+
+.cta {
+  background: var(--purple);
+  color: #fff;
+  text-align: center;
+}
+
+.cta .dino-mark {
+  display: flex;
+  justify-content: center;
+}
+
+.cta .dino-mark img {
+  width: 96px;
+  height: 96px;
+  box-shadow: 0 20px 40px -18px rgba(27, 21, 48, 0.8);
+}
+
+.page-dino .cta h2 {
+  margin-top: 24px;
+}
+
+.cta .stop {
+  color: var(--sun);
+}
+
+/* Sun yellow on purple is about 2.99:1, under the 3:1 a focus ring needs; white is well over. */
+.page-dino .cta {
+  --focus: #fff;
+}
+
+.cta p {
+  margin-top: 10px;
+  color: #fff;
+}
+
+.cta .stores {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* A focused element scrolls clear of the sticky "Get Dino" bar (about 64px tall plus the home-indicator inset). */
+@media (max-width: 767.98px) {
+  html:has(.page-dino) {
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 768px) {
+  .page-dino .wrap {
+    padding-inline: 48px;
+  }
+
+  .page-dino .sec {
+    padding-block: 104px;
+  }
+
+  .page-dino .h2 {
+    font-size: 48px;
+  }
+
+  .page-dino .sub {
+    font-size: 1.1875rem;
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+
+  .hero__title {
+    margin-top: 48px;
+    font-size: 62px;
+  }
+
+  .hero__lead {
+    max-width: 30em;
+    font-size: 1.25rem;
+  }
+
+  .hero__art {
+    height: 600px;
+    align-items: center;
+  }
+
+  .hero__phone {
+    width: 300px;
+    margin-top: 0;
+  }
+
+  .hero__cover {
+    top: 120px;
+    left: calc(50% - 250px);
+    width: 190px;
+  }
+
+  .hero__moon {
+    top: 40px;
+    right: 8%;
+    width: 110px;
+    height: 110px;
+  }
+
+  .hero__stars {
+    top: 30px;
+    width: 180px;
+    height: 130px;
+  }
+
+  .hear__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    max-width: 920px;
+    padding: 28px;
+  }
+
+  .hear__top img {
+    width: 120px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+  }
+
+  .step__shot {
+    align-self: end;
+  }
+
+  .step__shot--phone {
+    width: 230px;
+  }
+
+  .gal-scroll {
+    overflow: visible;
+  }
+
+  .gal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 20px;
+    width: auto;
+    padding: 6px 48px 0;
+  }
+
+  .gal__phone {
+    width: 190px;
+  }
+
+  .gal__wide {
+    width: 340px;
+  }
+
+  .swipe-hint {
+    display: none;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .getbar {
+    display: none;
+  }
+
+  .paper-card {
+    gap: 32px;
+    padding: 40px 48px;
+  }
+
+  .paper-card h2 {
+    font-size: 40px;
+  }
+
+  .books {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .book {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .book img {
+    width: 168px;
+  }
+
+  .cta .dino-mark img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Decorative motion only: transform and opacity, never text. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .px {
+      animation: dino-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .px-moon {
+      animation: dino-moon linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+
+    @keyframes dino-parallax {
+      from {
+        transform: translateY(14px);
+      }
+
+      to {
+        transform: translateY(-14px);
+      }
+    }
+
+    @keyframes dino-moon {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(60px);
+      }
+    }
+  }
+
+  .lift {
+    transition: transform 0.2s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Reduced motion: nothing moves, and the gallery becomes a plain stacked list. */
+@media (prefers-reduced-motion: reduce) {
+  .page-dino *,
+  .page-dino *::before,
+  .page-dino *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .gal-scroll {
+    overflow: visible;
+  }
+
+  .gal {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+  }
+
+  .swipe-hint {
+    display: none;
+  }
+}

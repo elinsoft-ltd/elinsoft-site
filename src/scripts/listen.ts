@@ -1,28 +1,23 @@
-// "Tap to hear" on /dino scene 3: plays one real narration clip, only after a tap (never autoplay), and a second tap
-// stops it. The button is hidden in the markup and shown here, so it appears only when this script runs.
+// "Press play on a page" on /dino. Without this script the native <audio controls> shows. Here it is hidden and replaced
+// by one custom button: aria-pressed says whether the clip plays. Sound starts only after a press (never autoplay) and
+// the clip is fetched only then (preload="none"). When it ends it rewinds and the button resets.
 
-const PLAYING_CLASS = 'is-playing';
-const LABEL_IDLE = 'Tap to hear';
+const LABEL_IDLE = '0:06';
 const LABEL_LOADING = 'Loading...';
-const LABEL_PLAYING = 'Stop';
-const MESSAGE_FAILED = 'Sorry, the clip could not play. Tap to try again.';
+const MESSAGE_FAILED = 'Sorry, the clip could not play. Press play to try again.';
 const LOADING_DELAY_MS = 500;
-
-type State = 'idle' | 'loading' | 'playing';
 
 interface Parts {
   button: HTMLButtonElement;
   audio: HTMLAudioElement;
-  label: HTMLElement;
+  time: HTMLElement;
   note: HTMLElement | null;
 }
 
-function render(parts: Parts, state: State): void {
-  const { button, label } = parts;
-  button.classList.toggle(PLAYING_CLASS, state === 'playing');
-  if (state === 'loading') button.setAttribute('aria-busy', 'true');
-  else button.removeAttribute('aria-busy');
-  label.textContent = state === 'playing' ? LABEL_PLAYING : state === 'loading' ? LABEL_LOADING : LABEL_IDLE;
+function setPressed(parts: Parts, pressed: boolean): void {
+  parts.button.setAttribute('aria-pressed', String(pressed));
+  parts.button.removeAttribute('aria-busy');
+  parts.time.textContent = LABEL_IDLE;
 }
 
 function showNote(parts: Parts, message: string): void {
@@ -31,70 +26,62 @@ function showNote(parts: Parts, message: string): void {
   parts.note.hidden = message === '';
 }
 
-function stop(audio: HTMLAudioElement): void {
+function rewind(audio: HTMLAudioElement): void {
   audio.pause();
   audio.currentTime = 0;
 }
 
-/** Stops the clip whenever its scene stops being the one on screen, or the page is hidden. */
-function stopWhenAway(button: HTMLButtonElement, audio: HTMLAudioElement): void {
-  const stopIfPlaying = () => {
-    if (!audio.paused) stop(audio);
-  };
-  const scene = button.closest<HTMLElement>('[data-scene]');
-  if (scene) {
-    new MutationObserver(() => {
-      if (scene.hasAttribute('inert')) stopIfPlaying();
-    }).observe(scene, { attributes: true, attributeFilter: ['inert'] });
-    new IntersectionObserver((entries) => {
-      if (entries.some((entry) => !entry.isIntersecting)) stopIfPlaying();
-    }).observe(scene);
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopIfPlaying();
-  });
-}
-
 function wire(button: HTMLButtonElement): void {
-  const audio = button.parentElement?.querySelector<HTMLAudioElement>('[data-listen-audio]');
-  const label = button.querySelector<HTMLElement>('[data-listen-label]');
-  if (!audio || !label) return;
-  const parts: Parts = { button, audio, label, note: button.parentElement?.querySelector<HTMLElement>('[data-listen-note]') ?? null };
+  const scope = button.closest<HTMLElement>('[data-listen-scope]');
+  const audio = scope?.querySelector<HTMLAudioElement>('[data-listen-audio]');
+  const time = button.querySelector<HTMLElement>('[data-listen-time]');
+  if (!scope || !audio || !time) return;
+  const parts: Parts = { button, audio, time, note: scope.querySelector<HTMLElement>('[data-listen-note]') };
   let loadingTimer = 0;
-  let current: State = 'idle';
-  const settle = (state: State) => {
+  const settle = (pressed: boolean) => {
     window.clearTimeout(loadingTimer);
-    current = state;
-    render(parts, state);
+    setPressed(parts, pressed);
   };
   const fail = () => {
-    settle('idle');
+    settle(false);
     showNote(parts, MESSAGE_FAILED);
+    if (import.meta.env.DEV) console.debug('[dino] audio failed to play');
   };
-  audio.addEventListener('ended', () => settle('idle'));
-  audio.addEventListener('pause', () => settle('idle'));
-  audio.addEventListener('playing', () => settle('playing'));
+  audio.addEventListener('ended', () => {
+    audio.currentTime = 0;
+    settle(false);
+    if (import.meta.env.DEV) console.debug('[dino] audio ended, button reset');
+  });
+  // A pause from outside the button (a call, a media key, an OS audio interruption) resets it too.
+  audio.addEventListener('pause', () => {
+    if (!audio.ended) settle(false);
+  });
+  audio.addEventListener('playing', () => settle(true));
   audio.addEventListener('error', fail);
   button.addEventListener('click', () => {
-    if (current !== 'idle') {
-      stop(audio);
-      settle('idle');
+    if (button.getAttribute('aria-pressed') === 'true' || button.hasAttribute('aria-busy')) {
+      rewind(audio);
+      settle(false);
       return;
     }
     showNote(parts, '');
     if (audio.error) audio.load();
-    current = 'loading';
-    window.clearTimeout(loadingTimer);
+    button.setAttribute('aria-busy', 'true');
     loadingTimer = window.setTimeout(() => {
-      if (current === 'loading') render(parts, 'loading');
+      if (button.hasAttribute('aria-busy')) time.textContent = LABEL_LOADING;
     }, LOADING_DELAY_MS);
     audio.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === 'AbortError') return;
       fail();
     });
   });
-  stopWhenAway(button, audio);
-  render(parts, 'idle');
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !audio.paused) {
+      rewind(audio);
+      settle(false);
+    }
+  });
+  audio.hidden = true;
   button.hidden = false;
 }
 

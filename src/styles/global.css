@@ -1,5 +1,15 @@
 /* Elinsoft brand tokens, reset and shared building blocks. */
 
+/* Metric-matched stand-in for Inter, so the swap to the web font does not re-wrap text and shift the page. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 :root {
   --purple: #7b4dff;
   --pink: #ff4fa3;
@@ -22,7 +32,7 @@
   --dusk-light: #3b2a6b;
 
   --font-heading: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --gutter: 20px;
   --max: 1120px;

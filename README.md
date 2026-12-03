@@ -2,7 +2,7 @@
 
 Website for ELINSOFT LTD at **elinsoft.co.uk**. Astro 7 (static output), plain CSS, a little vanilla TypeScript. Google Analytics 4 runs only after a visitor presses "Accept analytics"; no ads, no other tracking.
 
-Pages: `/` (company home), `/dino` (Dino scroll story), `/privacy` (draft), and a 404.
+Pages: `/` (company home), `/dino` (Dino landing page, native scroll), `/privacy` (draft), and a 404.
 
 ## Local development
 
@@ -23,14 +23,15 @@ Pages build to `index.html`, `dino.html`, `privacy.html` and `404.html` (`build.
 
 - `src/data/seo.ts` (JSON-LD, sitemap paths), `src/pages/sitemap.xml.ts`, `public/robots.txt`
 - `src/components/ConsentBanner.astro`, `src/scripts/analytics.ts` (GA4 after consent) and `analytics-gate.ts` (only real visitors on elinsoft.co.uk count)
-- `tests/`: the analytics gate tests (`npm test`)
+- `tests/`: the analytics gate, Amazon storefront and store-pick tests (`npm test`)
 
 ## Placeholders to fill
 
 Everything still missing is in **`src/data/links.ts`**, each marked `TODO(owner)`:
 
-- Amazon link for the paperbacks (until set the button says "Paperbacks coming soon" and is not a link)
-- YouTube trailer ID (until set the trailer area shows "Trailer coming soon", over a real book spread)
+- "For parents" facts on /dino: age range, ads, in-app purchases, what data the app sends (`dinoParentFacts`; a dev build shows a dashed "[FILL IN]" marker, a production build leaves a null row out)
+- Official store badge SVGs under `src/assets/badges/` (until then `StoreButtons.astro` shows text buttons)
+- Paperback ASINs are set in `paperbackAsins`; a null ASIN shows a muted "Coming soon"
 
 The store links, app icons, book covers, page pictures, app screenshots and the narration clip are real and already in place (`src/assets/`, `public/audio/`; their sources are listed in `docs/plan/slices/02-real-content.md`). A store with no URL shows a muted "Coming soon" button, never a dead link.
 
@@ -50,4 +51,4 @@ The site is the static-assets-only Worker `elinsoft-site` (`wrangler.jsonc`). Cl
 - Node version for the build comes from `.nvmrc` (24).
 - Check a config change without deploying: `npm run build && npx wrangler deploy --dry-run`.
 
-`public/_headers` ships the security headers (CSP, HSTS, `nosniff`, referrer policy, frame denial, permissions policy), a long immutable cache for the hashed files in `/_astro/*`, and a revalidating cache for HTML. The CSP allows only this site, Google Fonts (stylesheet and font files) and youtube-nocookie.com frames; if you add a new third-party host, add it there too.
+`public/_headers` ships the security headers (CSP, HSTS, `nosniff`, referrer policy, frame denial, permissions policy), a long immutable cache for the hashed files in `/_astro/*`, and a revalidating cache for HTML. The CSP allows only this site, Google Fonts (stylesheet and font files) and Google Analytics hosts; if you add a new third-party host, add it there too.

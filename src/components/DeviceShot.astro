@@ -1,0 +1,38 @@
+---
+// An app screenshot in a dark device frame, through <Picture> (AVIF/WebP + JPG). The picture keeps its real width and
+// height so the page never shifts. Styles for .device live in src/styles/dino.css. Lazy unless `eager` is set.
+import { Picture } from 'astro:assets';
+import type { Art } from '../data/assets';
+
+interface Props {
+  art: Art;
+  /** Frame shape: a tall phone or a wide tablet or desktop screen. */
+  shape?: 'phone' | 'wide';
+  /** Display width hint for the browser, for example "220px". */
+  sizes: string;
+  /** Widths to generate; anything larger than the source is ignored. */
+  widths?: number[];
+  class?: string;
+  /** Only the first-screen picture of a page loads eagerly. */
+  eager?: boolean;
+  /** The largest first-screen picture: asks the browser to fetch it first. */
+  priority?: boolean;
+}
+const { art, shape = 'phone', sizes, widths = [220, 440, 540], class: className, eager = false, priority = false } = Astro.props;
+---
+
+<div class:list={['device', shape === 'wide' && 'device--wide', className]}>
+  <Picture
+    src={art.src}
+    alt={art.alt}
+    width={art.src.width}
+    height={art.src.height}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</div>

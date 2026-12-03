@@ -8,11 +8,6 @@ import rtstIcon from '../assets/rtst-icon.png';
 import coverXMarks from '../assets/cover-x-marks-the-treasure.jpg';
 import coverSeagull from '../assets/cover-love-from-seagull-island.jpg';
 import coverFreddy from '../assets/cover-freddy-and-the-slipper.jpg';
-import page1 from '../assets/xmarks-page-1.jpg';
-import page2 from '../assets/xmarks-page-2.jpg';
-import page3 from '../assets/xmarks-page-3.jpg';
-import backCover from '../assets/xmarks-back-cover.jpg';
-import spread from '../assets/xmarks-spread.jpg';
 import phoneRecord from '../assets/dino-phone-record.jpg';
 import phonePicture from '../assets/dino-phone-picture.jpg';
 import ipadShelf from '../assets/dino-ipad-shelf.jpg';
@@ -58,36 +53,6 @@ export const bookCovers: BookCover[] = [
     tint: 'lilac',
   },
 ];
-
-/** The book in scenes 2 and 3: its cover, then two pages turning, with `reading` the page the narration clip reads. */
-export const storyBook = {
-  cover: {
-    src: coverXMarks,
-    alt: 'X Marks the Treasure: Captain Kathryn holding a treasure map on her ship, with Pancake Polly, Izzy and Billy beside her and Seagull on her hat',
-  } satisfies Art,
-  /** The inside of the open cover (the real back cover): decorative, so the cover's alt is the only one read for it. */
-  inside: {
-    src: backCover,
-    alt: '',
-  } satisfies Art,
-  turnFront: {
-    src: page1,
-    alt: 'A seagull flying over the harbour above Captain Kathryn, who runs along the quay holding a rolled-up map',
-  } satisfies Art,
-  turnBack: {
-    src: page2,
-    alt: 'Captain Kathryn holds up the treasure map on the quay while Seagull lands on her pirate hat',
-  } satisfies Art,
-  reading: {
-    src: page3,
-    alt: 'Captain Kathryn waves from the ship with Seagull on her hat as Izzy, Pancake Polly and Billy come running across the deck',
-  } satisfies Art,
-};
-
-export const trailerPoster: Art = {
-  src: spread,
-  alt: 'Two pages of X Marks the Treasure side by side: Kathryn with the map in the harbour, and her crew on the ship',
-};
 
 export const deviceShots = {
   phoneRecord: {
