@@ -29,11 +29,45 @@ export const rtstStores: RtstStores = {
   googlePlay: 'https://play.google.com/store/apps/details?id=uk.sirous.readthestupidtext',
 };
 
-// TODO(owner): Amazon link for the Dino paperbacks. No title is on Amazon yet (the KDP drafts are not saved), so there is no link to read. Until set, the button reads "Paperbacks coming soon" and is not a link.
-export const paperbacksUrl: Url = null;
+/**
+ * Amazon ASINs of the three paperbacks (given by the owner, 2026-12-03). The page links to
+ * https://www.amazon.co.uk/dp/ASIN and a small script swaps the domain for the visitor's region.
+ * A `null` ASIN renders a muted "Coming soon" span instead of a link.
+ */
+export interface PaperbackAsins {
+  loveFromSeagullIsland: string | null;
+  xMarksTheTreasure: string | null;
+  freddyAndTheSlipper: string | null;
+}
 
-// TODO(owner): YouTube video ID of the Dino trailer (only the ID, for example "abc123XYZ_-", not the full URL). No trailer video is uploaded yet; until then the poster says "Trailer coming soon".
-export const trailerYouTubeId: string | null = null;
+export const paperbackAsins: PaperbackAsins = {
+  loveFromSeagullIsland: 'B0HT8BVMC6',
+  xMarksTheTreasure: 'B0HT8CR9GK',
+  freddyAndTheSlipper: 'B0HTBXKHKV',
+};
+
+/**
+ * "For parents" facts on /dino, taken from the Dino store listings and privacy policy. A `null` means no true wording
+ * yet: never guess a value and never write "no tracking". In dev a `null` shows a dashed "[FILL IN]" marker; in a
+ * production build its row is left out.
+ */
+export interface DinoParentFacts {
+  ageRange: string | null;
+  ads: string | null;
+  inAppPurchases: string | null;
+  dataSent: string | null;
+}
+
+export const dinoParentFacts: DinoParentFacts = {
+  // Filled 2026-12-03 from the Dino store listings (ReadTheStupidText docs/store-listings/dino/*.md) and the Dino privacy
+  // policy (site/dino/privacy.html there). No prices: they vary by store and region.
+  ageRange: 'Ages 3 to 9',
+  ads: 'None. No ads and no advertising companies.',
+  inAppPurchases:
+    'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
+  dataSent:
+    'No accounts, and no names, advertising IDs or device IDs. Anonymous usage counts (and crash reports on Android and iPhone) go to Elinsoft’s own server, with a random number that is new each time the app starts; the server passes the counts to two processing services (Cloudflare and Ninjalog). A grown-up can switch these off in Settings. A grown-up can also send a problem report with the app’s technical log. The server’s short request log can include the IP address. Family recordings are never sent; they leave the app only in a backup a grown-up makes, or, on iPhone, in the phone’s own iCloud or computer backup.',
+};
 
 /** Google Analytics 4 measurement ID (property "elinsoft.co.uk"). Loaded only after the visitor accepts analytics. */
 export const gaMeasurementId = 'G-RC7G1W7KSS';

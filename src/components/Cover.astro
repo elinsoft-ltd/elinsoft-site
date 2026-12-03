@@ -1,0 +1,30 @@
+---
+// A book cover through <Picture>, with its real width and height. `alt=""` marks a decorative copy (the cover tilted
+// behind the hero phone). Lazy: no cover is the first-screen picture.
+import { Picture } from 'astro:assets';
+import type { Art } from '../data/assets';
+
+interface Props {
+  art: Art;
+  /** Display width hint for the browser, for example "92px". */
+  sizes: string;
+  widths: number[];
+  decorative?: boolean;
+  class?: string;
+}
+const { art, sizes, widths, decorative = false, class: className } = Astro.props;
+---
+
+<Picture
+  src={art.src}
+  alt={decorative ? '' : art.alt}
+  width={art.src.width}
+  height={art.src.height}
+  widths={widths}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  loading="lazy"
+  decoding="async"
+  class={className}
+/>

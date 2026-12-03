@@ -1,4 +1,5 @@
 ---
+import Mark from './Mark.astro';
 import Wordmark from './Wordmark.astro';
 import { company } from '../data/links';
 
@@ -13,7 +14,10 @@ const { cookieSettings = true } = Astro.props;
 <footer class="site-footer on-dark" id="contact">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <Wordmark class="site-footer__wordmark" />
+      <a class="site-footer__logo" href="https://elinsoft.co.uk/" aria-label="Elinsoft home page">
+        <Mark size={44} />
+        <Wordmark class="site-footer__wordmark" />
+      </a>
       <p>
         <a class="site-footer__mail" href={`mailto:${company.email}`}>{company.email}</a>
       </p>
@@ -22,7 +26,11 @@ const { cookieSettings = true } = Astro.props;
       <p>{company.name} &middot; Registered in {company.jurisdiction}</p>
       <p>Company number {company.number}</p>
       <p>Registered office: {company.registeredOffice}</p>
-      <p><a href="/privacy">Privacy</a>{cookieSettings && <Fragment> &middot; <button type="button" class="site-footer__link" data-cookie-settings>Cookie settings</button></Fragment>}</p>
+      <p class="site-footer__links">
+        <a href="/privacy">Privacy</a>
+        <a href={`mailto:${company.email}?subject=Dino%20support`}>Support</a>
+        {cookieSettings && <button type="button" class="site-footer__link" data-cookie-settings>Cookie settings</button>}
+      </p>
     </div>
   </div>
 </footer>
@@ -58,6 +66,29 @@ const { cookieSettings = true } = Astro.props;
   .site-footer__legal a {
     color: #fff;
     text-underline-offset: 3px;
+  }
+
+  .site-footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .site-footer__legal .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .site-footer__mail,
+  .site-footer__links a,
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .site-footer__link {

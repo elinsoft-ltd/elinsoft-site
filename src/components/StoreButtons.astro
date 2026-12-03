@@ -1,45 +1,66 @@
 ---
-// Store buttons for one app. A store with no URL yet renders as a muted, non-link "coming soon" button.
+// Store badges for one app, using the stores' official artwork unmodified (src/assets/badges/SOURCES.md has the rules).
+// A store with no URL yet renders as a muted, non-link "Coming soon" text, never a greyed-out logo.
 import { dinoStores, rtstStores, type Url } from '../data/links';
+import appStoreBadge from '../assets/badges/app-store.svg';
+import googlePlayBadge from '../assets/badges/google-play.png';
+import microsoftBadge from '../assets/badges/microsoft-store.svg';
 
 interface Props {
   app: 'dino' | 'rtst';
-  /** "light" = white buttons for dark panels, "dark" = ink buttons for light cards. */
+  /** "light" = for dark panels, "dark" = for light cards. Only the muted "Coming soon" text changes with it. */
   tone?: 'light' | 'dark';
+  /** True for badges above the fold (the hero): loaded at once instead of lazily. */
+  eager?: boolean;
 }
-const { app, tone = 'dark' } = Astro.props;
+const { app, tone = 'dark', eager = false } = Astro.props;
 
 interface Item {
-  small: string;
-  name: string;
+  store: string;
+  alt: string;
+  badge: ImageMetadata;
+  /** The Google PNG carries transparent padding around the visible badge; the other files have none. */
+  padded?: boolean;
   url: Url;
 }
 
+const appStore: Omit<Item, 'url'> = { store: 'App Store', alt: 'Download on the App Store', badge: appStoreBadge };
+const googlePlay: Omit<Item, 'url'> = { store: 'Google Play', alt: 'Get it on Google Play', badge: googlePlayBadge, padded: true };
+const microsoft: Omit<Item, 'url'> = { store: 'Microsoft Store', alt: 'Get it from Microsoft', badge: microsoftBadge };
+
 const dinoItems: Item[] = [
-  { small: 'Download on the', name: 'App Store', url: dinoStores.appStore },
-  { small: 'Get it on', name: 'Google Play', url: dinoStores.googlePlay },
-  { small: 'Get it from', name: 'Microsoft Store', url: dinoStores.microsoftStore },
+  { ...appStore, url: dinoStores.appStore },
+  { ...googlePlay, url: dinoStores.googlePlay },
+  { ...microsoft, url: dinoStores.microsoftStore },
 ];
 const rtstItems: Item[] = [
-  { small: '', name: 'Get it from Microsoft', url: rtstStores.microsoftStore },
-  { small: '', name: 'Get it on Google Play', url: rtstStores.googlePlay },
+  { ...microsoft, url: rtstStores.microsoftStore },
+  { ...googlePlay, url: rtstStores.googlePlay },
 ];
 const items = app === 'dino' ? dinoItems : rtstItems;
 ---
 
-<ul class:list={['stores', `stores--${tone}`]}>
+<ul class:list={['stores', `stores--${tone}`]} aria-label={app === 'dino' ? 'Download Dino' : undefined}>
   {
     items.map((item) => (
       <li>
         {item.url ? (
           <a class="store" href={item.url} rel="noopener">
-            {item.small && <span class="store__small">{item.small}</span>}
-            <span class="store__name">{item.name}</span>
+            <img
+              class:list={['store__img', item.padded && 'store__img--padded']}
+              src={item.badge.src}
+              width={item.badge.width}
+              height={item.badge.height}
+              alt={item.alt}
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+            />
           </a>
         ) : (
-          <span class="store store--off" aria-disabled="true">
-            <span class="store__small">Coming soon</span>
-            <span class="store__name">{item.name}</span>
+          <span class="store store--off">
+            <span class="store__name">{item.store}</span>
+            <span class="sr-only">, coming soon</span>
+            <span class="store__small" aria-hidden="true">Coming soon</span>
           </span>
         )}
       </li>
@@ -49,42 +70,48 @@ const items = app === 'dino' ? dinoItems : rtstItems;
 
 <style>
   .stores {
+    --badge-h: 48px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    /* Clear space between badges is at least a quarter of the badge height (Apple's rule): 12px at 48px. */
+    gap: 12px 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
   }
 
   .store {
     display: inline-flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    min-height: 56px;
-    padding: 8px 22px;
-    border-radius: 16px;
+    min-height: 44px;
     text-decoration: none;
     line-height: 1.2;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  a.store:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px -12px rgba(20, 22, 27, 0.6);
+  /* The artwork keeps its own aspect ratio: only the height is set. */
+  .store__img {
+    display: block;
+    height: var(--badge-h);
+    width: auto;
   }
 
-  .stores--dark .store {
-    background: var(--ink);
-    color: #fff;
+  /* The Google PNG is 646 x 250 with a visible badge 168px tall inside it (41px of padding above and below), so it is
+     scaled up until that visible part is as tall as the other badges. */
+  .store__img--padded {
+    height: calc(var(--badge-h) * 250 / 168);
   }
 
-  .stores--light .store {
-    background: #fff;
-    color: var(--ink);
-  }
-
-  .store__small {
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+  .store--off {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: var(--badge-h);
+    padding: 4px 14px;
+    border-radius: 8px;
+    border: 1.5px dashed currentColor;
+    cursor: default;
   }
 
   .store__name {
@@ -92,27 +119,40 @@ const items = app === 'dino' ? dinoItems : rtstItems;
     font-weight: 600;
   }
 
+  .store__small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
   .stores--dark .store--off {
-    background: rgba(20, 22, 27, 0.1);
+    background: rgba(20, 22, 27, 0.06);
+    border-color: rgba(20, 22, 27, 0.35);
     color: var(--ink-soft);
   }
 
   .stores--light .store--off {
-    /* A dark translucent fill keeps white text at 4.5:1 or better on the purple (#7B4DFF) panels. */
-    background: rgba(27, 21, 48, 0.55);
+    /* A dark translucent fill keeps white text at 4.5:1 or better on the night and purple (#7B4DFF) panels. */
+    background: rgba(27, 21, 48, 0.7);
+    border-color: rgba(255, 255, 255, 0.55);
     color: #fff;
-    border: 1.5px dashed rgba(255, 255, 255, 0.55);
   }
 
-  .store--off {
-    cursor: default;
+  @media (min-width: 768px) {
+    .stores {
+      --badge-h: 52px;
+      gap: 14px 10px;
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .store,
+  /* A small lift on hover, transform only, and none unless motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    a.store {
+      transition: transform 0.18s ease;
+    }
+
     a.store:hover {
-      transition: none;
-      transform: none;
+      transform: translateY(-2px);
     }
   }
 </style>

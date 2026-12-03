@@ -1,25 +1,49 @@
 ---
-import '../styles/story.css';
+// /dino: a normal scrolling page (Slice 5). No scenes, no pinned or snapping sections. Sections 2 to 6 share one
+// wrapper whose last child is the phone-only sticky "Get Dino" bar. Works with JavaScript off; scripts only enhance.
+import '../styles/dino.css';
 import Layout from '../layouts/Layout.astro';
 import DinoMark from '../components/DinoMark.astro';
 import StoreButtons from '../components/StoreButtons.astro';
-import Book from '../components/story/Book.astro';
-import Moon from '../components/story/Moon.astro';
-import Waves from '../components/story/Waves.astro';
-import RecordPhone from '../components/story/RecordPhone.astro';
-import Devices from '../components/story/Devices.astro';
-import { Picture } from 'astro:assets';
-import { paperbacksUrl, trailerYouTubeId, company } from '../data/links';
-import { bookCovers, dinoIconArt, trailerPoster } from '../data/assets';
+import DeviceShot from '../components/DeviceShot.astro';
+import Cover from '../components/Cover.astro';
+import { dinoStores, dinoParentFacts, paperbackAsins } from '../data/links';
+import { bookCovers, deviceShots } from '../data/assets';
+import { amazonUrl } from '../scripts/amazon-domain';
 import { organizationLd, dinoAppLd } from '../data/seo';
 
-const scenes = [
-  { title: "It's bedtime.", body: 'The lights go down. The stories come out.' },
-  { title: 'A book opens.', body: 'Illustrated picture books, page by page.' },
-  { title: 'And it reads aloud.', body: 'A warm voice for every page, every night.' },
-  { title: "Or in Grandma's voice.", body: 'Record your family once — they read every night, from anywhere.' },
-  { title: 'On every screen at home.', body: 'iPhone, iPad, Android, Windows and Sonos.' },
-  { title: 'Bedtime Tales in Your Voice.', body: 'On screen, or as a real book on the shelf. Keep scrolling.' },
+const xMarks = bookCovers.find((cover) => cover.title === 'X Marks the Treasure')!;
+
+const steps = [
+  { title: 'Pick a book', body: 'Choose a picture book from the shelf.', shot: deviceShots.ipad, wide: true },
+  {
+    title: 'It reads in character voices',
+    body: 'The storyteller, Pip, Pop, Pim and the Wolf each sound like themselves. Record any of them in your own voice if you like.',
+    shot: deviceShots.phoneRecord,
+    wide: false,
+  },
+  { title: 'Follow along on the page', body: 'The words light up as they are read, under the pictures.', shot: deviceShots.iphone, wide: false },
+];
+
+const gallery = [
+  { caption: 'Reading on a phone', shot: deviceShots.iphone, wide: false },
+  { caption: 'Choosing voices', shot: deviceShots.phoneRecord, wide: false },
+  { caption: 'The bookshelf on a tablet', shot: deviceShots.ipad, wide: true },
+  { caption: 'Reading on Windows', shot: deviceShots.windows, wide: true },
+];
+
+// A null fact is a visible dashed marker in dev and no row at all in a production build.
+const facts = [
+  { label: 'Age range', value: dinoParentFacts.ageRange },
+  { label: 'Ads', value: dinoParentFacts.ads },
+  { label: 'In-app purchases', value: dinoParentFacts.inAppPurchases },
+  { label: 'What data the app sends', value: dinoParentFacts.dataSent },
+].filter((fact) => fact.value !== null || import.meta.env.DEV);
+
+const books = [
+  { title: 'Love from Seagull Island', cover: bookCovers.find((c) => c.title === 'Love from Seagull Island')!, asin: paperbackAsins.loveFromSeagullIsland },
+  { title: 'X Marks the Treasure!', cover: xMarks, asin: paperbackAsins.xMarksTheTreasure },
+  { title: 'Freddy and the Slipper', cover: bookCovers.find((c) => c.title === 'Freddy and the Slipper')!, asin: paperbackAsins.freddyAndTheSlipper },
 ];
 ---
 
@@ -32,209 +56,225 @@ const scenes = [
   ogImageAlt="The Dino app icon, a smiling green dinosaur reading by the moon, next to the cover of X Marks the Treasure, with the words Dino: Kids Books & Stories on a pale pink background"
   jsonLd={[organizationLd(), dinoAppLd()]}
 >
-  <script is:inline slot="head" src="/story-boot.js"></script>
+  <Fragment slot="header" />
 
-  <header slot="header" class="dino-bar">
-    <div class="container dino-bar__inner">
-      <a class="dino-bar__brand" href="#main" aria-label="Dino: Kids Books and Stories, top of page">
-        <DinoMark size={36} eager />
-        <span>Dino</span>
-      </a>
-      <a class="btn btn--sun" href="#get">Get the app</a>
-    </div>
-  </header>
-
-  <h1 class="sr-only">Dino: Kids Books &amp; Stories</h1>
-
-  <section class="story" data-story aria-label="The Dino story">
-    <div class="story__track">
-      <div class="story__stage" data-stage>
-        <div class="story__bgs" aria-hidden="true">
-          {scenes.map((_, i) => <div class={`story__bg story__bg--${i + 1}`} data-bg></div>)}
-        </div>
-
-        <ol class="story__dots on-dark" aria-label="Story progress">
-          {
-            scenes.map((scene, i) => (
-              <li>
-                <a href={`#scene-${i + 1}`} data-dot aria-label={`Scene ${i + 1}: ${scene.title}`}></a>
-              </li>
-            ))
-          }
-        </ol>
-
-        <div class="scene scene--1" id="scene-1" data-scene>
-          <div class="scene__visual">
-            <Moon />
-            <DinoMark size={320} eager priority alt={dinoIconArt.alt} sizes="(min-width: 860px) 325px, 160px" />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[0].title}</h2>
-            <p class="scene__body">{scenes[0].body}</p>
-          </div>
-          <p class="scene__hint">Scroll to start the story</p>
-        </div>
-
-        <div class="scene scene--2" id="scene-2" data-scene>
-          <div class="scene__visual">
-            <Moon />
-            <Book />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[1].title}</h2>
-            <p class="scene__body">{scenes[1].body}</p>
+  <!-- 1. Hero -->
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <div class="hero__brand">
+          <DinoMark size={52} eager />
+          <div>
+            <p class="hero__brand-name">Dino</p>
+            <p class="hero__brand-sub">Kids Books &amp; Stories</p>
           </div>
         </div>
-
-        <div class="scene scene--3" id="scene-3" data-scene>
-          <div class="scene__visual">
-            <Waves />
-            <Moon />
-            <Book decorative />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[2].title}</h2>
-            <p class="scene__body">{scenes[2].body}</p>
-            <button class="listen" type="button" data-listen hidden>
-              <svg class="listen__icon listen__icon--play" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <path d="M6 3.5v17l15-8.5z" fill="currentColor" />
-              </svg>
-              <svg class="listen__icon listen__icon--stop" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
-              </svg>
-              <span data-listen-label>Tap to hear</span>
-            </button>
-            <p class="listen__note" role="status" data-listen-note hidden></p>
-            <audio data-listen-audio preload="none" src="/audio/x-marks-ahoy.m4a"></audio>
-          </div>
+        <h1 class="hero__title" id="hero-title">Bedtime stories where every character has a voice<span class="stop">.</span></h1>
+        <p class="hero__lead">
+          Dino reads picture books aloud, with its own voice for the storyteller and for each character. You can record the voices yourself, too.
+        </p>
+        <StoreButtons app="dino" tone="light" eager />
+      </div>
+      <div class="hero__art">
+        <div class="hero__moon px-moon" aria-hidden="true"></div>
+        <svg class="hero__stars" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+          <circle cx="10" cy="20" r="2" fill="#fff" opacity="0.8"></circle>
+          <circle cx="46" cy="8" r="1.5" fill="#fff" opacity="0.6"></circle>
+          <circle cx="80" cy="34" r="2.5" fill="#ffc22e"></circle>
+          <circle cx="28" cy="62" r="1.5" fill="#fff" opacity="0.7"></circle>
+          <circle cx="104" cy="70" r="2" fill="#fff" opacity="0.5"></circle>
+        </svg>
+        <div class="hero__cover px" aria-hidden="true">
+          <Cover art={xMarks} decorative widths={[130, 190, 380]} sizes="(min-width: 768px) 190px, 130px" />
         </div>
-
-        <div class="scene scene--4" id="scene-4" data-scene>
-          <div class="scene__visual">
-            <Waves />
-            <Book decorative />
-            <RecordPhone />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[3].title}</h2>
-            <p class="scene__body">{scenes[3].body}</p>
-          </div>
-        </div>
-
-        <div class="scene scene--5" id="scene-5" data-scene>
-          <div class="scene__visual">
-            <Book decorative />
-            <Devices />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[4].title}</h2>
-            <p class="scene__body">{scenes[4].body}</p>
-          </div>
-        </div>
-
-        <div class="scene scene--6 on-dark" id="scene-6" data-scene>
-          <div class="scene__visual">
-            <DinoMark size={160} sizes="(min-width: 860px) 375px, 180px" />
-          </div>
-          <div class="scene__text" data-text>
-            <h2 class="scene__title">{scenes[5].title}</h2>
-            <p class="scene__body">{scenes[5].body}</p>
-          </div>
-        </div>
+        <DeviceShot
+          art={deviceShots.iphone}
+          class="hero__phone"
+          eager
+          priority
+          widths={[224, 300, 448, 540]}
+          sizes="(min-width: 768px) 300px, 224px"
+        />
       </div>
     </div>
   </section>
 
-  <section class="trailer" aria-labelledby="trailer-title">
-    <div class="container">
-      <h2 class="trailer__title" id="trailer-title">See Dino in action<span class="stop">.</span></h2>
-      <div class="trailer__frame on-dark" data-trailer>
-        <div class="trailer__art">
-          <Picture
-            src={trailerPoster.src}
-            alt={trailerPoster.alt}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)"
-            formats={['avif', 'webp']}
-            fallbackFormat="jpg"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        {
-          trailerYouTubeId ? (
-            <button class="trailer__poster" type="button" data-trailer-play data-video-id={trailerYouTubeId}>
-              <span class="trailer__play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M6 3.5v17l15-8.5z" fill="currentColor" />
-                </svg>
-              </span>
-              <span class="trailer__caption">Play the trailer</span>
-            </button>
-          ) : (
-            <div class="trailer__poster">
-              <span class="trailer__play trailer__play--off" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M6 3.5v17l15-8.5z" fill="currentColor" />
-                </svg>
-              </span>
-              <span class="trailer__caption">Trailer coming soon</span>
+  <div class="mid">
+    <!-- 2. Hear it -->
+    <section class="hear sec" aria-labelledby="hear-h">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--pink">Hear it</p>
+        <h2 class="h2" id="hear-h">Press play on a page<span class="stop">.</span></h2>
+        <p class="sub">A short sample of Dino reading aloud. Sound only plays when you press the button.</p>
+        <div class="hear__card" data-listen-scope>
+          <div class="hear__top">
+            <Cover art={xMarks} widths={[92, 120, 240]} sizes="(min-width: 768px) 120px, 92px" />
+            <div>
+              <p class="hear__title">X Marks the Treasure</p>
+              <p class="hear__meta">Opening line, read by Dino</p>
             </div>
-          )
-        }
+          </div>
+          <div class="hear__controls">
+            <!-- Without JavaScript this native player works; listen.ts hides it and shows the button below. -->
+            <audio controls preload="none" src="/audio/x-marks-ahoy.m4a" data-listen-audio aria-label="X Marks the Treasure, opening line read by Dino"></audio>
+            <button type="button" class="play" data-listen aria-pressed="false" hidden>
+              <span class="play__dot" aria-hidden="true">
+                <svg class="play__play" width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M7 4.5v15l12.5-7.5z" fill="#14161b"></path></svg>
+                <svg class="play__pause" width="20" height="20" viewBox="0 0 24 24" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" fill="#14161b"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="#14161b"></rect></svg>
+              </span>
+              <span>Hear Dino read</span>
+              <span class="play__time" data-listen-time>0:06</span>
+            </button>
+            <p class="hear__note" role="status" data-listen-note hidden></p>
+            <p class="hear__note">Duration 6 seconds. Turn your sound on.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="get" class="on-dark" aria-labelledby="get-title">
-    <div class="container get">
-      <DinoMark size={72} />
-      <h2 class="get__title" id="get-title">Dino: Kids Books &amp; Stories</h2>
-      <p class="get__sub">Bedtime Tales in Your Voice</p>
-      <StoreButtons app="dino" tone="light" />
-      <p class="get__note">Also plays on Sonos speakers. Alexa coming soon.</p>
-
-      <div class="paper">
-        <h3 class="paper__title">Prefer real paper?</h3>
-        <p>The same stories are printed as picture books you can hold, for bedtime without a screen.</p>
-        <ul class="paper__covers" aria-label="The printed books">
+    <!-- 3. How it works -->
+    <section class="sec" aria-labelledby="how-h">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--purple">How it works</p>
+        <h2 class="h2" id="how-h">Three taps to story time<span class="stop">.</span></h2>
+        <ol class="steps">
           {
-            bookCovers.map((book) => (
-              <li>
-                <Picture
-                  src={book.src}
-                  alt={book.alt}
-                  widths={[96, 192, 384]}
-                  sizes="96px"
-                  formats={['avif', 'webp']}
-                  fallbackFormat="jpg"
-                  loading="lazy"
-                  decoding="async"
+            steps.map((step, i) => (
+              <li class="step">
+                <div class="step__num" aria-hidden="true">{i + 1}</div>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+                <DeviceShot
+                  art={step.shot}
+                  shape={step.wide ? 'wide' : 'phone'}
+                  class:list={['step__shot', 'px', step.wide ? 'step__shot--wide' : 'step__shot--phone']}
+                  widths={step.wide ? [360, 720, 960] : [220, 230, 440, 460]}
+                  sizes={step.wide ? '(min-width: 768px) 340px, 360px' : '(min-width: 768px) 230px, 220px'}
                 />
               </li>
             ))
           }
-        </ul>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Screenshots -->
+    <section class="gallery sec" aria-labelledby="gal-h">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--teal">Screenshots</p>
+        <h2 class="h2" id="gal-h">On phone, tablet and Windows<span class="stop">.</span></h2>
+        <p class="swipe-hint">Swipe to see more.</p>
+      </div>
+      <div class="gal-scroll" role="region" aria-label="Screenshots, scrollable" tabindex="0">
+      <ul class="gal">
         {
-          paperbacksUrl ? (
-            <a class="btn btn--primary" href={paperbacksUrl} rel="noopener">
-              Buy the paperbacks
-            </a>
-          ) : (
-            <span class="btn btn--off" aria-disabled="true">
-              Paperbacks coming soon
-            </span>
+          gallery.map((item) => (
+            <li>
+              <figure>
+                <DeviceShot
+                  art={item.shot}
+                  shape={item.wide ? 'wide' : 'phone'}
+                  class:list={['lift', item.wide ? 'gal__wide' : 'gal__phone']}
+                  widths={item.wide ? [300, 340, 600, 680, 960] : [190, 200, 380, 400]}
+                  sizes={item.wide ? '(min-width: 768px) 340px, 300px' : '(min-width: 768px) 190px, 200px'}
+                />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      </div>
+    </section>
+
+    <!-- 5. For parents -->
+    <section class="parents sec" aria-labelledby="par-h">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--purple">For parents</p>
+        <h2 class="h2" id="par-h">What to know before you download<span class="stop">.</span></h2>
+        {
+          facts.length > 0 && (
+            <dl class="facts">
+              {facts.map((fact) => (
+                <div class="fact">
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value ?? <span class="fill">[FILL IN]</span>}</dd>
+                </div>
+              ))}
+            </dl>
           )
         }
+        <a class="textlink" href="/dino/privacy">Read the Dino privacy policy</a>
       </div>
+    </section>
 
-      <p class="get__credit">Made by Elinsoft &middot; {company.name}, company number {company.number} &middot; <a href="/dino/privacy">Privacy policy</a></p>
+    <!-- 6. Paperbacks -->
+    <section class="sec" aria-labelledby="paper-h">
+      <div class="wrap">
+        <div class="paper-card">
+          <div>
+            <p class="eyebrow eyebrow--amber">Paperbacks</p>
+            <h2 id="paper-h">Prefer real paper<span class="stop">?</span></h2>
+            <p>The same stories, printed as picture books you can hold, for bedtime without a screen.</p>
+          </div>
+          <ul class="books">
+            {
+              books.map((book) => (
+                <li class="book">
+                  <Cover art={book.cover} widths={[84, 168, 336]} sizes="(min-width: 768px) 168px, 84px" />
+                  <div class="book__info">
+                    <h3>{book.title}</h3>
+                    {book.asin ? (
+                      <a
+                        class="paperbtn lift"
+                        href={amazonUrl(book.asin)}
+                        data-asin={book.asin}
+                        rel="noopener"
+                        aria-label={`Buy ${book.title} on Amazon`}
+                      >
+                        Buy on Amazon
+                      </a>
+                    ) : (
+                      <span class="paperbtn paperbtn--off">Coming soon</span>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone-only sticky bar: the last child of this wrapper, so it never shows over the hero or the final CTA. -->
+    <div class="getbar on-dark">
+      <DinoMark size={36} />
+      <span class="getbar__text">Dino: Kids Books</span>
+      <a
+        class="getbar__btn"
+        href="#get"
+        data-get-link
+        data-app-store={dinoStores.appStore ?? undefined}
+        data-google-play={dinoStores.googlePlay ?? undefined}
+        data-microsoft-store={dinoStores.microsoftStore ?? undefined}>Get Dino</a>
+    </div>
+  </div>
+
+  <!-- 7. Final call to action -->
+  <section class="cta sec on-dark" id="get" aria-labelledby="cta-h">
+    <div class="wrap">
+      <DinoMark size={120} sizes="(min-width: 768px) 120px, 96px" />
+      <h2 class="h2" id="cta-h">Tonight’s story is ready<span class="stop">.</span></h2>
+      <p>Dino: Kids Books &amp; Stories</p>
+      <StoreButtons app="dino" tone="light" />
+      <p class="cta__credit">Made by Elinsoft &middot; <a href="/dino/privacy">Privacy policy</a></p>
     </div>
   </section>
 
   <script>
-    import '../scripts/story';
     import '../scripts/listen';
-    import '../scripts/trailer';
+    import '../scripts/dino-enhance';
   </script>
 </Layout>
