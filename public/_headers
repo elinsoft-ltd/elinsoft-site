@@ -14,6 +14,9 @@
 /dino
   Cache-Control: public, max-age=0, must-revalidate
 
+/dino/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
 /privacy
   Cache-Control: public, max-age=0, must-revalidate
 

@@ -7,7 +7,7 @@ import { company, dinoStores, rtstStores, type Url } from './links';
 export const siteUrl = 'https://elinsoft.co.uk';
 
 /** Pages listed in the sitemap, as paths. 404 is left out on purpose. */
-export const sitemapPaths = ['/', '/dino', '/privacy'] as const;
+export const sitemapPaths = ['/', '/dino', '/dino/privacy', '/privacy'] as const;
 
 const orgId = `${siteUrl}/#organization`;
 const dinoAppId = `${siteUrl}/dino#app`;

@@ -19,6 +19,8 @@ interface Props {
   ogImageAlt?: string;
   /** JSON-LD objects written as data blocks in the head. */
   jsonLd?: object[];
+  /** False for pages that must make no third-party request (no Google Fonts, no analytics banner). */
+  thirdParty?: boolean;
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   ogImage: ogImagePath = '/og.png',
   ogImageAlt = 'Elinsoft wordmark with a pink smiley on a pale pink background',
   jsonLd = [],
+  thirdParty = true,
 } = Astro.props;
 const site = Astro.site ?? new URL('https://elinsoft.co.uk');
 const canonical = new URL(path, site).toString();
@@ -70,9 +73,9 @@ const fonts =
     <meta name="twitter:image:alt" content={ogImageAlt} />
     {jsonLd.map((data) => <script type="application/ld+json" is:inline set:html={ldJson(data)} />)}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fonts} />
+    {thirdParty && <link rel="preconnect" href="https://fonts.googleapis.com" />}
+    {thirdParty && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+    {thirdParty && <link rel="stylesheet" href={fonts} />}
     <slot name="head" />
   </head>
   <body class={bodyClass}>
@@ -81,7 +84,7 @@ const fonts =
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
-    <ConsentBanner />
+    <Footer cookieSettings={thirdParty} />
+    {thirdParty && <ConsentBanner />}
   </body>
 </html>
