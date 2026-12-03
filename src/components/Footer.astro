@@ -2,6 +2,13 @@
 import Mark from './Mark.astro';
 import Wordmark from './Wordmark.astro';
 import { company } from '../data/links';
+
+interface Props {
+  /** False on pages without the analytics banner, where the button would do nothing. */
+  cookieSettings?: boolean;
+}
+
+const { cookieSettings = true } = Astro.props;
 ---
 
 <footer class="site-footer on-dark" id="contact">
@@ -22,7 +29,7 @@ import { company } from '../data/links';
       <p class="site-footer__links">
         <a href="/privacy">Privacy</a>
         <a href={`mailto:${company.email}?subject=Dino%20support`}>Support</a>
-        <button type="button" class="site-footer__link" data-cookie-settings>Cookie settings</button>
+        {cookieSettings && <button type="button" class="site-footer__link" data-cookie-settings>Cookie settings</button>}
       </p>
     </div>
   </div>

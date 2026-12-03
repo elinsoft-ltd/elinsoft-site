@@ -10,8 +10,10 @@ interface Props {
   app: 'dino' | 'rtst';
   /** "light" = for dark panels, "dark" = for light cards. Only the muted "Coming soon" text changes with it. */
   tone?: 'light' | 'dark';
+  /** True for badges above the fold (the hero): loaded at once instead of lazily. */
+  eager?: boolean;
 }
-const { app, tone = 'dark' } = Astro.props;
+const { app, tone = 'dark', eager = false } = Astro.props;
 
 interface Item {
   store: string;
@@ -50,7 +52,7 @@ const items = app === 'dino' ? dinoItems : rtstItems;
               width={item.badge.width}
               height={item.badge.height}
               alt={item.alt}
-              loading="lazy"
+              loading={eager ? 'eager' : 'lazy'}
               decoding="async"
             />
           </a>

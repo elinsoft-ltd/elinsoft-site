@@ -561,6 +561,17 @@
   color: #fff;
 }
 
+.cta .cta__credit {
+  margin-top: 28px;
+  font-size: 0.875rem;
+}
+
+.cta .cta__credit a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .cta .stores {
   justify-content: center;
   margin-top: 28px;
