@@ -104,17 +104,20 @@ The mock always trumps this file's wording where they differ in look; the hard r
 - Skipped #6 (`docs/plan/reviews/05-review-medium.md`): "the clip plays in a hidden tab" - edge case, no data loss.
 - Skipped #8 (`docs/plan/reviews/05-review-medium.md`): "may wrap or clip unevenly" - 320 to 360px is outside the checked widths; wrapping is still usable.
 - Skipped #9 (`docs/plan/reviews/05-review-medium.md`): "under the 16px body-text rule" - the eyebrow and badge sub-line are labels, not body text.
-- Check pass (`docs/plan/reviews/05-review-check.md`, 9 findings): #1, #3, #4, #5 fixed; #2 resolved by filling the facts; #6-#8 nits skipped.
+- Check pass (`docs/plan/reviews/05-review-check.md`, 9 findings): #1, #3, #4, #5 fixed; #2 resolved by filling the facts; #9 done (scratch logs not committed, badges committed).
+- Skipped #6 (`docs/plan/reviews/05-review-check.md`): "The play button's name changes with state" - a nit; the button still toggles aria-pressed and the note is visible on failure.
+- Skipped #7 (`docs/plan/reviews/05-review-check.md`): "sets --focus to --ink, the same colour as the button" - unconfirmed; the keyboard check showed a visible focus ring on every stop.
+- Skipped #8 (`docs/plan/reviews/05-review-check.md`): "if it wraps at 320px it turns into one block" - 320px is outside the checked widths and the link stays usable.
 - Final pass (`docs/plan/reviews/05-review-final.md`, 7 findings): fixed #1 (For parents data text now says what the policy says: session number, request log, problem reports, backups), #2 (privacy meta description), #3 (aria-label follows the region role), #4 (gallery list observed, re-sync on load), #5 (`Object.hasOwn` lookups; the first-tag rule is intended).
 - Skipped #6 (`docs/plan/reviews/05-review-final.md`): "the Google Play PNG's transparent padding" - the official file is used unmodified; the link area is larger, not smaller.
 - Skipped #7 (`docs/plan/reviews/05-review-final.md`): "names that project's server" - `dino/privacy.astro` came from PR #9 on main; recorded under *Findings outside this slice*.
 - Fix check (`docs/plan/reviews/05-review-fixcheck.md`, 5 findings): fixed #3 (the iCloud/computer backup caveat is iPhone-only) and #4 (`hasOwnProperty.call` instead of `Object.hasOwn`, for older Safari).
-- Skipped #1 (`docs/plan/reviews/05-review-fixcheck.md`): "omits the Sonos/Alexa identifier" - the row is a summary that links the full policy; it claims nothing the policy does not say.
-- Skipped #2 (`docs/plan/reviews/05-review-fixcheck.md`): "reads as complete" - a meta description is a summary.
+- Skipped #1 (`docs/plan/reviews/05-review-fixcheck.md`): "dataSent still omits Sonos/Alexa identifier" - the row is a summary that links the full policy; it claims nothing the policy does not say.
+- Skipped #2 (`docs/plan/reviews/05-review-fixcheck.md`): "reads as a complete list" - a meta description is a summary.
 - Skipped #5 (`docs/plan/reviews/05-review-fixcheck.md`): "Without ResizeObserver" - only browsers without ResizeObserver, which still re-sync on resize and load.
-- Fix check 2 (`docs/plan/reviews/05-review-fixcheck2.md`): no bugs; 2 nits skipped.
+- Fix check 2 (`docs/plan/reviews/05-review-fixcheck2.md`): no bugs; the 2 nits are below.
 - Skipped #1 (`docs/plan/reviews/05-review-fixcheck2.md`): "has no platform limit" - Report a problem is Android and iPhone only; the next edit of the row adds "on Android and iPhone".
-- Skipped #2 (`docs/plan/reviews/05-review-fixcheck2.md`): "omits that the store's purchase proof" - the row is a summary linking the full policy.
+- Skipped #2 (`docs/plan/reviews/05-review-fixcheck2.md`): "The text omits that for a purchase, restore or subscription download" - the row is a summary linking the full policy.
 
 ## Findings outside this slice
 
