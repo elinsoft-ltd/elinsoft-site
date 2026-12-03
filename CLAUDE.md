@@ -29,5 +29,6 @@ The company site for ELINSOFT LTD: `elinsoft.co.uk/` (home), `/dino` (landing pa
 - JSON-LD holds only facts from `links.ts`: never offers, prices, ratings or reviews.
 - The CSP allows no inline scripts or `style=""` attributes: keep scripts external (Astro `<script>` bundles) and set dynamic values from script through CSSOM, never as inline markup.
 - `/dino` is a normal scrolling page: no scroll-jacking, no scroll-snap, no pinned scenes; the phone-only "Get Dino" bar is the only sticky element. It works with JS off (scripts only enhance). Motion is decorative only (moon, cover, step screenshots, hover lift: transform and opacity), inside `prefers-reduced-motion: no-preference`; text never animates.
-- The "For parents" rows come from `dinoParentFacts` (null = dashed "[FILL IN]" in dev, row omitted in production). Never write "no tracking" or guess a value.
+- The "For parents" rows come from `dinoParentFacts`, filled from the Dino store listings and the Dino privacy policy (null = dashed "[FILL IN]" in dev, row omitted in production). Never write "no tracking" or guess a value; never claim more than the policy says.
+- Store badges are the stores' official files in `src/assets/badges/` (`SOURCES.md` has the rules), used unmodified through `StoreButtons`; a null store URL renders the muted "Coming soon" text, never a greyed logo.
 - Brand colours are fixed; darken text, never the brand fills, when contrast is short.

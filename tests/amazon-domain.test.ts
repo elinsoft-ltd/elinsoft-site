@@ -39,17 +39,30 @@ test('an unmapped language or region stays on amazon.co.uk', () => {
   assert.equal(amazonDomain(['', null, undefined]), 'co.uk');
 });
 
-test('the region wins over the language, and the first mapped tag wins', () => {
+test('the region wins over the language, and the first tag that maps decides', () => {
   assert.equal(amazonDomain(['de-CH', 'en-US']), 'de');
   assert.equal(amazonDomain(['fr-CA']), 'ca');
   assert.equal(amazonDomain(['en', 'en-US', 'de']), 'com');
 });
 
-test('a region-less first tag does not let a later bare language win', () => {
-  assert.equal(amazonDomain(['en', 'de']), 'co.uk');
-  assert.equal(amazonDomain(['en', 'de-DE']), 'de');
+test('a first tag with a mapped bare language is not overridden by a later region', () => {
+  assert.equal(amazonDomain(['de', 'en-US']), 'de');
+  assert.equal(amazonDomain(['fr', 'en-GB']), 'fr');
   assert.equal(amazonDomain(['de']), 'de');
   assert.equal(amazonDomain(['en-IE']), 'ie');
+});
+
+test('later tags count only while the earlier ones map to nothing', () => {
+  assert.equal(amazonDomain(['en', 'de']), 'de');
+  assert.equal(amazonDomain(['en', 'de-DE']), 'de');
+  assert.equal(amazonDomain(['ko', 'en']), 'co.uk');
+});
+
+test('extension subtags are not read as a region', () => {
+  assert.equal(amazonDomain(['de-u-ca-gregory']), 'de');
+  assert.equal(amazonDomain(['de-x-ca']), 'de');
+  assert.equal(amazonDomain(['en-u-rg-uszzzz']), 'co.uk');
+  assert.equal(amazonDomain(['en-US-u-ca-gregory']), 'com');
 });
 
 test('a script subtag does not hide the region', () => {

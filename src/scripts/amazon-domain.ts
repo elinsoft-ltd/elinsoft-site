@@ -32,23 +32,36 @@ const BY_LANGUAGE: Record<string, string> = {
   ja: 'co.jp',
 };
 
-/** The region subtag of a language tag ("en-GB", "zh-Hant-TW"): the first two-letter subtag after the language. */
+/**
+ * The region subtag of a language tag ("en-GB", "zh-Hant-TW"): the first two-letter subtag after the language. It stops
+ * at an extension singleton ("-u-", "-x-"), whose later subtags are not regions ("de-u-ca-gregory" has none).
+ */
 function regionOf(parts: string[]): string | undefined {
-  return parts.slice(1).find((part) => /^[a-z]{2}$/i.test(part))?.toUpperCase();
+  for (const part of parts.slice(1)) {
+    if (part.length === 1) return undefined;
+    if (/^[a-z]{2}$/i.test(part)) return part.toUpperCase();
+  }
+  return undefined;
+}
+
+/** The domain one tag maps to (its region, else its bare language), or undefined when it maps to nothing. */
+function domainOfTag(parts: string[]): string | undefined {
+  const region = regionOf(parts);
+  return (region && BY_REGION[region]) || BY_LANGUAGE[parts[0].toLowerCase()];
 }
 
 /**
- * The Amazon domain suffix ("co.uk", "de", ...): the first tag that has a region decides (an unmapped region falls
- * back to that tag's own language, e.g. de-CH gives de, then co.uk). With no region on any tag, only the first tag's bare language counts, so ["en", "de"] stays on co.uk.
+ * The Amazon domain suffix ("co.uk", "de", ...): the first tag decides (its region, else its bare language; an
+ * unmapped region falls back to that tag's own language, e.g. de-CH gives de). Later tags count only while every earlier
+ * tag maps to nothing, so ["de", "en-US"] gives de and ["en", "en-US", "de"] gives com. No tag maps: co.uk.
  */
 export function amazonDomain(languages: readonly (string | null | undefined)[]): string {
   const tags = languages.filter((tag): tag is string => Boolean(tag)).map((tag) => tag.split('-'));
   for (const parts of tags) {
-    const region = regionOf(parts);
-    if (region) return BY_REGION[region] ?? BY_LANGUAGE[parts[0].toLowerCase()] ?? DEFAULT_AMAZON_DOMAIN;
+    const domain = domainOfTag(parts);
+    if (domain) return domain;
   }
-  const first = tags[0];
-  return (first && BY_LANGUAGE[first[0].toLowerCase()]) || DEFAULT_AMAZON_DOMAIN;
+  return DEFAULT_AMAZON_DOMAIN;
 }
 
 /** The product page of an ASIN on one storefront. */

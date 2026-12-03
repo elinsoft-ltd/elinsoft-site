@@ -116,10 +116,14 @@ The mock always trumps this file's wording where they differ in look; the hard r
 - `npm test` 41/41.
 - Screenshots in `docs/design/dino-scroll/screenshots/` (before/after at 390 and 1440).
 
+## Owner decisions applied (2026-12-03, after the build)
+
+- For parents facts in `src/data/links.ts` (`dinoParentFacts`) are filled from the Dino listing docs (ReadTheStupidText `docs/store-listings/dino/*.md`) and the Dino privacy policy (`site/dino/privacy.html` there): "Ages 3 to 9"; no ads; free with optional purchases or subscription behind the grown-ups gate (no prices); anonymous usage counts and, on Android and iPhone, crash reports to Elinsoft's own server unless switched off in Settings. The never-"no tracking" rule stays.
+- Official store badges (Apple SVG, Google Play PNG, Microsoft SVG) are wired into `StoreButtons`, unmodified; the Google PNG is scaled so its visible badge matches the others (its 41px padding is part of the file). A null URL stays muted "Coming soon" text.
+- Check-pass findings fixed: #1 and #4 (`amazon-domain.ts`: the first tag decides, extension subtags are not regions), #3 (the gallery is a focusable region only while it scrolls, set in `dino-enhance.ts`), #5 (the "Coming soon" text reads "<Store>, coming soon", no `aria-disabled`).
+
 ## Owner TODOs
 
-- For parents facts in `src/data/links.ts` (`dinoParentFacts`: age range, ads, in-app purchases, what data the app sends) are null: in production the section shows no fact rows until they are filled.
-- Official store badge SVGs (Apple, Google Play, Microsoft) under `src/assets/badges/`: none exist in any of the owner's repos; the text buttons stay until they are added.
 - amazon.ie: checked, a real storefront since 2025-03-18, so IE maps to amazon.ie (no action unless the owner disagrees).
 
 ## Not yet verified

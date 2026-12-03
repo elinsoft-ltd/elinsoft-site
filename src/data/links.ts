@@ -47,8 +47,9 @@ export const paperbackAsins: PaperbackAsins = {
 };
 
 /**
- * "For parents" facts on /dino. Each is `null` until the owner supplies the true wording; never guess a value and never
- * write "no tracking". In dev a `null` shows a dashed "[FILL IN]" marker; in a production build its row is left out.
+ * "For parents" facts on /dino, taken from the Dino store listings and privacy policy. A `null` means no true wording
+ * yet: never guess a value and never write "no tracking". In dev a `null` shows a dashed "[FILL IN]" marker; in a
+ * production build its row is left out.
  */
 export interface DinoParentFacts {
   ageRange: string | null;
@@ -58,14 +59,14 @@ export interface DinoParentFacts {
 }
 
 export const dinoParentFacts: DinoParentFacts = {
-  // TODO(owner): the age range Dino is made for, as it is on the store listings (for example "Ages 3 to 7").
-  ageRange: null,
-  // TODO(owner): whether the app shows ads, in one plain sentence that matches the store listings.
-  ads: null,
-  // TODO(owner): whether the app has in-app purchases, in one plain sentence that matches the store listings.
-  inAppPurchases: null,
-  // TODO(owner): what data the app sends off the device, taken from the privacy policy and the store data-safety answers.
-  dataSent: null,
+  // Filled 2026-12-03 from the Dino store listings (ReadTheStupidText docs/store-listings/dino/*.md) and the Dino privacy
+  // policy (site/dino/privacy.html there). No prices: they vary by store and region.
+  ageRange: 'Ages 3 to 9',
+  ads: 'None. No ads and no advertising companies.',
+  inAppPurchases:
+    'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
+  dataSent:
+    'No accounts. Anonymous usage counts (and crash reports on Android and iPhone) go to Elinsoft’s own server unless a grown-up switches them off in Settings. No names, device IDs or advertising IDs. Family recordings never leave the device.',
 };
 
 /** Google Analytics 4 measurement ID (property "elinsoft.co.uk"). Loaded only after the visitor accepts analytics. */

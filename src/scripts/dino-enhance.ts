@@ -23,5 +23,28 @@ function upgradePaperbacks(): void {
   if (import.meta.env.DEV) console.debug(`[dino] paperbacks use amazon.${domain}`);
 }
 
+// The gallery is a keyboard-scrollable region only while it actually scrolls (phones). From 768px, and with reduced
+// motion, it is a plain list, so it must not be an empty tab stop. With JavaScript off it stays focusable.
+function syncGalleryFocus(box: HTMLElement): void {
+  const scrolls = box.scrollWidth > box.clientWidth;
+  if (scrolls) {
+    box.tabIndex = 0;
+    box.setAttribute('role', 'region');
+  } else {
+    box.removeAttribute('tabindex');
+    box.removeAttribute('role');
+  }
+  if (import.meta.env.DEV) console.debug(`[dino] gallery ${scrolls ? 'scrolls: focusable region' : 'does not scroll: not a tab stop'}`);
+}
+
+function upgradeGallery(): void {
+  const box = document.querySelector<HTMLElement>('.gal-scroll');
+  if (!box) return;
+  syncGalleryFocus(box);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => syncGalleryFocus(box)).observe(box);
+  else window.addEventListener('resize', () => syncGalleryFocus(box));
+}
+
 upgradeGetBar();
 upgradePaperbacks();
+upgradeGallery();
