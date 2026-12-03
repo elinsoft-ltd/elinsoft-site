@@ -104,6 +104,22 @@ The mock always trumps this file's wording where they differ in look; the hard r
 - Skipped #6 (`docs/plan/reviews/05-review-medium.md`): "the clip plays in a hidden tab" - edge case, no data loss.
 - Skipped #8 (`docs/plan/reviews/05-review-medium.md`): "may wrap or clip unevenly" - 320 to 360px is outside the checked widths; wrapping is still usable.
 - Skipped #9 (`docs/plan/reviews/05-review-medium.md`): "under the 16px body-text rule" - the eyebrow and badge sub-line are labels, not body text.
+- Check pass (`docs/plan/reviews/05-review-check.md`, 9 findings): #1, #3, #4, #5 fixed; #2 resolved by filling the facts; #6-#8 nits skipped.
+- Final pass (`docs/plan/reviews/05-review-final.md`, 7 findings): fixed #1 (For parents data text now says what the policy says: session number, request log, problem reports, backups), #2 (privacy meta description), #3 (aria-label follows the region role), #4 (gallery list observed, re-sync on load), #5 (`Object.hasOwn` lookups; the first-tag rule is intended).
+- Skipped #6 (`docs/plan/reviews/05-review-final.md`): "the Google Play PNG's transparent padding" - the official file is used unmodified; the link area is larger, not smaller.
+- Skipped #7 (`docs/plan/reviews/05-review-final.md`): "names that project's server" - `dino/privacy.astro` came from PR #9 on main; recorded under *Findings outside this slice*.
+- Fix check (`docs/plan/reviews/05-review-fixcheck.md`, 5 findings): fixed #3 (the iCloud/computer backup caveat is iPhone-only) and #4 (`hasOwnProperty.call` instead of `Object.hasOwn`, for older Safari).
+- Skipped #1 (`docs/plan/reviews/05-review-fixcheck.md`): "omits the Sonos/Alexa identifier" - the row is a summary that links the full policy; it claims nothing the policy does not say.
+- Skipped #2 (`docs/plan/reviews/05-review-fixcheck.md`): "reads as complete" - a meta description is a summary.
+- Skipped #5 (`docs/plan/reviews/05-review-fixcheck.md`): "Without ResizeObserver" - only browsers without ResizeObserver, which still re-sync on resize and load.
+- Fix check 2 (`docs/plan/reviews/05-review-fixcheck2.md`): no bugs; 2 nits skipped.
+- Skipped #1 (`docs/plan/reviews/05-review-fixcheck2.md`): "has no platform limit" - Report a problem is Android and iPhone only; the next edit of the row adds "on Android and iPhone".
+- Skipped #2 (`docs/plan/reviews/05-review-fixcheck2.md`): "omits that the store's purchase proof" - the row is a summary linking the full policy.
+
+## Findings outside this slice
+
+- `/dino/privacy` Contact points to a public GitHub issue on the ReadTheStupidText repo; it should give the Elinsoft contact. Needs its own slice.
+- Home page at 390px: the decorative "E" circle partly covers the hero's "All apps" button (`index.astro`, unchanged by this slice). Needs its own slice.
 
 ## Checks run (2026-12-03)
 
@@ -130,10 +146,10 @@ The mock always trumps this file's wording where they differ in look; the hard r
 
 - Touch swipe on the gallery on a real phone (owner or device-test).
 - Store pick by user agent and the Amazon storefront swap with JS on, in a real browser with those locales and user agents (unit-tested only).
-- Contrast ratios and 44px tap sizes measured with a tool (checked by eye and by review only).
+- Contrast ratios measured with a tool (checked by eye and by review only). 44px tap sizes were measured in the browser after the merge with main: all links pass.
 - Lighthouse was a single run.
 - Design match against the mocks after the hero cover fix.
-- Other pages (home, privacy, 404) after the site-wide fallback-font change.
+- 404 page after the site-wide fallback-font change (home, /dino and /dino/privacy were checked in the browser at 390 and 1440).
 
 ## Lines to lift
 

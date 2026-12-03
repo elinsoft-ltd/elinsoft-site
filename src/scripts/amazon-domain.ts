@@ -47,7 +47,9 @@ function regionOf(parts: string[]): string | undefined {
 /** The domain one tag maps to (its region, else its bare language), or undefined when it maps to nothing. */
 function domainOfTag(parts: string[]): string | undefined {
   const region = regionOf(parts);
-  return (region && BY_REGION[region]) || BY_LANGUAGE[parts[0].toLowerCase()];
+  const language = parts[0].toLowerCase();
+  if (region && Object.prototype.hasOwnProperty.call(BY_REGION, region)) return BY_REGION[region];
+  return Object.prototype.hasOwnProperty.call(BY_LANGUAGE, language) ? BY_LANGUAGE[language] : undefined;
 }
 
 /**

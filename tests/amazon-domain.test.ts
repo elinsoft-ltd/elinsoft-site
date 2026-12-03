@@ -74,6 +74,11 @@ test('tags are matched case-insensitively', () => {
   assert.equal(amazonDomain(['DE']), 'de');
 });
 
+test('Object.prototype names are not languages and give the default', () => {
+  assert.equal(amazonDomain(['constructor']), 'co.uk');
+  assert.equal(amazonDomain(['toString']), 'co.uk');
+});
+
 test('amazonUrl builds the product page and defaults to co.uk', () => {
   assert.equal(amazonUrl('B0HT8CR9GK'), 'https://www.amazon.co.uk/dp/B0HT8CR9GK');
   assert.equal(amazonUrl('B0HT8CR9GK', 'ie'), 'https://www.amazon.ie/dp/B0HT8CR9GK');

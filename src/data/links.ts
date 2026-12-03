@@ -66,7 +66,7 @@ export const dinoParentFacts: DinoParentFacts = {
   inAppPurchases:
     'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
   dataSent:
-    'No accounts. Anonymous usage counts (and crash reports on Android and iPhone) go to Elinsoft’s own server, which passes the counts to two processing services (Cloudflare and Ninjalog), unless a grown-up switches them off in Settings. No names, device IDs or advertising IDs. Family recordings never leave the device.',
+    'No accounts, and no names, advertising IDs or device IDs. Anonymous usage counts (and crash reports on Android and iPhone) go to Elinsoft’s own server, with a random number that is new each time the app starts; the server passes the counts to two processing services (Cloudflare and Ninjalog). A grown-up can switch these off in Settings. A grown-up can also send a problem report with the app’s technical log. The server’s short request log can include the IP address. Family recordings are never sent; they leave the app only in a backup a grown-up makes, or, on iPhone, in the phone’s own iCloud or computer backup.',
 };
 
 /** Google Analytics 4 measurement ID (property "elinsoft.co.uk"). Loaded only after the visitor accepts analytics. */
