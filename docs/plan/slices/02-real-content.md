@@ -124,6 +124,8 @@ Not found anywhere, so they stay `null` (checked 2026-11-26), and are not visual
    (only scene 1's icon eager).
 8. Company email (owner, 2026-11-26, verbatim: "also the email for elinsoft is elinsoftuk@gmail.com"): `company.email` is
    `elinsoftuk@gmail.com`; no other address of the old email remains in the site (the brief quote in Slice 1 is left as written).
+   Superseded (owner, 2026-12-05, verbatim: "the mail is still a gmail one. it should be info@elinsoft.co.uk"):
+   `company.email` is `info@elinsoft.co.uk` (footer, Dino support link, privacy page, JSON-LD all read it).
 
 ## Work items
 

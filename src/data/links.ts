@@ -78,5 +78,5 @@ export const company = {
   number: '17597904',
   jurisdiction: 'England and Wales',
   registeredOffice: '128 City Road, London, EC1V 2NX',
-  email: 'elinsoftuk@gmail.com',
+  email: 'info@elinsoft.co.uk',
 } as const;

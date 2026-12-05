@@ -42,7 +42,7 @@ Findings reported to the owner before building (step 1): Astro 7 static site; on
 7. **CSP** (`public/_headers`): `script-src` adds `https://www.googletagmanager.com`; `connect-src` adds `https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`; `img-src` adds `https://*.google-analytics.com https://www.googletagmanager.com`. Nothing else changes; still no `unsafe-inline`.
 8. **Measurement ID** lives once, as a constant in `src/data/links.ts`.
 9. **Privacy page:** replace "No tracking, no analytics" and "sets no cookies" with: Google Analytics runs only if you press "Accept analytics"; what it collects (pages viewed, how you arrived, device and browser type, approximate location derived from your IP address, time on page); the `_ga` / `_ga_*` cookies it sets (up to 2 years) and that Google acts as our processor and may process data outside the UK; how to change your mind (the Cookie settings control); lawful basis is consent. Update the meta description and the "Last updated" date. Keep the Draft note. Do not state a data retention period (it is a GA property setting no tool here can read; recorded under Open points).
-10. **Contact email: elinsoftuk@gmail.com** (the site's `company.email`). The brief named the owner's personal address; the owner settled it (2026-11-26): "all emails go to elinsoft".
+10. **Contact email: info@elinsoft.co.uk** (the site's `company.email`; was elinsoftuk@gmail.com until the owner's 2026-12-05 change, see Slice 2 decision 8). The brief named the owner's personal address; the owner settled it (2026-11-26): "all emails go to elinsoft".
 11. No copy, layout or colour change beyond the banner, the footer control and the privacy text.
 
 ## Open points
@@ -93,4 +93,4 @@ Live (2026-11-26, https://elinsoft.co.uk): run in Playwright with `navigator.web
   - attempts `region1.google-analytics.com/g/collect`, which the CSP allows.
 - Cookie settings, then Reject: sets `ga-disable` and removes the cookies.
 - No CSP violation on /, /dino or /privacy.
-- The privacy page names Google Analytics and elinsoftuk@gmail.com.
+- The privacy page names Google Analytics and info@elinsoft.co.uk.
