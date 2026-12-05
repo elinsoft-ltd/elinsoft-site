@@ -5,13 +5,13 @@
 
 ## Why
 
-The owner is starting to market Dino Reader and the books with flyers (QR codes) and social posts. Every ad gets its own short link, `https://go.elinsoft.co.uk/<target>/<campaign>`, counted by the ReadTheStupidText Worker (ReadTheStupidText Slice 507) and made by the ClaudeSkills `ad-builder` skill (ClaudeSkills Slice 86). A link with target `dino` lands here as `https://elinsoft.co.uk/dino?utm_source=<channel>&utm_medium=<qr|link>&utm_campaign=<slug>`. Today the store buttons on this page are bare links (`src/data/links.ts:22-23`), so a parent who taps "Get it on Google Play" loses the campaign, and the stores can't say which ad brought the install.
+The owner is starting to market Dino Reader and the books with flyers (QR codes) and social posts. Every ad gets its own short link, `https://go.elinsoft.co.uk/<target>/<campaign>`, counted by the ReadTheStupidText Worker (ReadTheStupidText Slice 508) and made by the ClaudeSkills `ad-builder` skill (ClaudeSkills Slice 86). A link with target `dino` lands here as `https://elinsoft.co.uk/dino?utm_source=<channel>&utm_medium=<qr|link>&utm_campaign=<slug>`. Today the store buttons on this page are bare links (`src/data/links.ts:22-23`), so a parent who taps "Get it on Google Play" loses the campaign, and the stores can't say which ad brought the install.
 
 ## Decisions (decided by the ad-builder planning session, 2026-12-05, from the owner's RefineScope answers)
 
 1. On load, a small external script (`campaign-links.ts`, no inline script: the CSP in `public/_headers` blocks inline) reads `utm_campaign` (pattern `^[a-z0-9-]{1,60}$`, anything else ignored) plus `utm_source` and `utm_medium`, and rewrites the store buttons:
    - Google Play: add `&referrer=` + URL-encoded `utm_source=..&utm_medium=..&utm_campaign=..` (Play Console's acquisition report reads it).
-   - App Store: the campaign link form `https://apps.apple.com/app/apple-store/id6825053435?pt=<provider token>&ct=<slug>&mt=8`, with the same provider token as ReadTheStupidText Slice 507 (one constant in `links.ts`; if Slice 507 shipped without `pt`, use `ct` only).
+   - App Store: the campaign link form `https://apps.apple.com/app/apple-store/id6825053435?pt=<provider token>&ct=<slug>&mt=8`, with the same provider token as ReadTheStupidText Slice 508 (one constant in `links.ts`; if Slice 508 shipped without `pt`, use `ct` only).
    - Microsoft Store: add `?cid=<slug>` (Partner Center's campaign id parameter; confirm the name in Microsoft's docs before building and write the source here).
 2. Nothing is stored on the device (no cookie, no localStorage) for this, so it needs no consent and does not change the consent banner (Slice 4). Google Analytics still reads the utm values only after Accept, as Slice 4 set up.
 3. With no `utm_campaign` the buttons stay exactly as today.
