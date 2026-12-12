@@ -8,6 +8,7 @@ import rtstIcon from '../assets/rtst-icon.png';
 import coverXMarks from '../assets/cover-x-marks-the-treasure.jpg';
 import coverSeagull from '../assets/cover-love-from-seagull-island.jpg';
 import coverFreddy from '../assets/cover-freddy-and-the-slipper.jpg';
+import coverBirthday from '../assets/cover-happy-birthday-seagull.jpg';
 import phoneRecord from '../assets/dino-phone-record.jpg';
 import phonePicture from '../assets/dino-phone-picture.jpg';
 import ipadShelf from '../assets/dino-ipad-shelf.jpg';
@@ -51,6 +52,12 @@ export const bookCovers: BookCover[] = [
     src: coverFreddy,
     alt: 'Cover of Freddy and the Slipper: a fox in a striped jumper holding up an old slipper in a sunny meadow',
     tint: 'lilac',
+  },
+  {
+    title: 'Happy Birthday Seagull',
+    src: coverBirthday,
+    alt: 'Cover of Happy Birthday Seagull: Captain Kathryn with balloons and Seagull on her hat, Pancake Polly holding presents, and Izzy and Billy, at a party on the deck of the pirate ship decorated with bunting',
+    tint: 'blush',
   },
 ];
 

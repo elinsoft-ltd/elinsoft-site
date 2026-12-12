@@ -30,7 +30,7 @@ export const rtstStores: RtstStores = {
 };
 
 /**
- * Amazon ASINs of the three paperbacks (given by the owner, 2026-12-03). The page links to
+ * Amazon ASINs of the paperbacks (given by the owner, 2026-12-03). The page links to
  * https://www.amazon.co.uk/dp/ASIN and a small script swaps the domain for the visitor's region.
  * A `null` ASIN renders a muted "Coming soon" span instead of a link.
  */
@@ -38,12 +38,15 @@ export interface PaperbackAsins {
   loveFromSeagullIsland: string | null;
   xMarksTheTreasure: string | null;
   freddyAndTheSlipper: string | null;
+  happyBirthdaySeagull: string | null;
 }
 
 export const paperbackAsins: PaperbackAsins = {
   loveFromSeagullIsland: 'B0HT8BVMC6',
   xMarksTheTreasure: 'B0HT8CR9GK',
   freddyAndTheSlipper: 'B0HTBXKHKV',
+  // ISBN-13 979-8149984800 (given by the owner, 2026-12-12); ASIN read from its amazon.co.uk product page.
+  happyBirthdaySeagull: 'B0HVK4DG5R',
 };
 
 /**
