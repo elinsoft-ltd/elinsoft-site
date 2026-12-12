@@ -50,7 +50,7 @@ export const bookCovers: BookCover[] = [
   {
     title: 'Freddy and the Slipper',
     src: coverFreddy,
-    alt: 'Cover of Freddy and the Slipper: a fox in a striped jumper holding up an old slipper in a sunny meadow',
+    alt: 'Cover of Freddy and the Slipper: a fox in a striped top in a moonlit garden, looking at a barbecue grill, with an old slipper on the grass',
     tint: 'lilac',
   },
   {
