@@ -64,7 +64,7 @@ export interface DinoParentFacts {
 export const dinoParentFacts: DinoParentFacts = {
   // Filled 2026-12-03 from the Dino store listings (ReadTheStupidText docs/store-listings/dino/*.md) and the Dino privacy
   // policy (site/dino/privacy.html there). No prices: they vary by store and region.
-  ageRange: 'Ages 3 to 9',
+  ageRange: 'Ages 1 to 9',
   ads: 'None. No ads and no advertising companies.',
   inAppPurchases:
     'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
