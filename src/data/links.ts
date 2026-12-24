@@ -49,6 +49,32 @@ export const paperbackAsins: PaperbackAsins = {
   happyBirthdaySeagull: 'B0HVK4DG5R',
 };
 
+/** The languages of the Dino app, its books and their audio. Every count on the site comes from this list. */
+export const dinoLanguages = [
+  'English',
+  'Chinese',
+  'Spanish',
+  'Arabic',
+  'French',
+  'Portuguese',
+  'Russian',
+  'German',
+  'Japanese',
+  'Farsi',
+  'Dutch',
+  'Swedish',
+  'Danish',
+  'Finnish',
+  'Norwegian',
+  'Italian',
+  'Polish',
+  'Ukrainian',
+  'Korean',
+  'Turkish',
+  'Romanian',
+  'Hindi',
+] as const;
+
 /**
  * "For parents" facts on /dino, taken from the Dino store listings and privacy policy. A `null` means no true wording
  * yet: never guess a value and never write "no tracking". In dev a `null` shows a dashed "[FILL IN]" marker; in a
@@ -56,6 +82,7 @@ export const paperbackAsins: PaperbackAsins = {
  */
 export interface DinoParentFacts {
   ageRange: string | null;
+  languages: string | null;
   ads: string | null;
   inAppPurchases: string | null;
   dataSent: string | null;
@@ -65,6 +92,7 @@ export const dinoParentFacts: DinoParentFacts = {
   // Filled 2026-12-03 from the Dino store listings (ReadTheStupidText docs/store-listings/dino/*.md) and the Dino privacy
   // policy (site/dino/privacy.html there). No prices: they vary by store and region.
   ageRange: 'Ages 1 to 9',
+  languages: `The app, the books and the audio come in ${dinoLanguages.length} languages: ${dinoLanguages.slice(0, -1).join(', ')} and ${dinoLanguages.at(-1)}.`,
   ads: 'None. No ads and no advertising companies.',
   inAppPurchases:
     'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
