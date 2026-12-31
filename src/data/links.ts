@@ -67,7 +67,7 @@ export const dinoParentFacts: DinoParentFacts = {
   ageRange: 'Ages 1 to 9',
   ads: 'None. No ads and no advertising companies.',
   inAppPurchases:
-    'Free to download. Some stories are free; others are a one-off in-app purchase, or come with an optional subscription. Purchases sit behind a grown-ups gate.',
+    'Free to download. Some stories are free, some are a one-off in-app purchase, and the others open only with the optional subscription, which opens every story. Purchases sit behind a grown-ups gate.',
   dataSent:
     'No accounts, and no names, advertising IDs or device IDs. Anonymous usage counts (and crash reports on Android, iPhone and Windows) go to Elinsoft’s own server, with a random number that is new each time the app starts; the server passes the counts to two processing services (Cloudflare and Ninjalog). A grown-up can switch these off in Settings. On Android and iPhone a grown-up can also send a problem report with the app’s technical log. The server’s short request log can include the IP address. Family recordings are never sent; they leave the app only in a backup a grown-up makes, or, on iPhone, in the phone’s own iCloud or computer backup.',
 };
