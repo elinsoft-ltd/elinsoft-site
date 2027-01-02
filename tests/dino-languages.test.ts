@@ -14,7 +14,7 @@ test('the "For parents" languages row gives the count and names every language',
   for (const language of dinoLanguages) assert.ok(row.includes(language), `${language} is named`);
 });
 
-test('the Dino privacy page states the same number of app languages', () => {
+test('the Dino privacy page states no language count of its own to drift', () => {
   const page = readFileSync(new URL('../src/pages/dino/privacy.astro', import.meta.url), 'utf8');
-  assert.equal(/one of the ([\w-]+) the app offers/.exec(page)?.[1], 'twenty-two');
+  assert.equal(/one of the ([\w-]+) the app offers/.exec(page)?.[1], 'languages');
 });
