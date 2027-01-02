@@ -6,6 +6,7 @@ import Smiley from '../components/Smiley.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { Picture } from 'astro:assets';
 import { bookCovers, rtstIconArt } from '../data/assets';
+import { dinoLanguages } from '../data/links';
 import { organizationLd, webSiteLd, dinoAppLd, rtstAppLd } from '../data/seo';
 
 const platforms = ['iPhone & iPad', 'Android', 'Windows', 'Sonos'];
@@ -51,7 +52,7 @@ const platforms = ['iPhone & iPad', 'Android', 'Windows', 'Sonos'];
           <h3 class="card__title">
             <a class="card__link" href="/dino">Dino: Kids Books &amp; Stories</a>
           </h3>
-          <p>Bedtime tales in your voice. Picture books read aloud, with recordings from your own family.</p>
+          <p>Bedtime tales in your voice. Picture books read aloud in {dinoLanguages.length} languages, with recordings from your own family.</p>
           <ul class="chips" aria-label="Platforms">
             {platforms.map((p, i) => <li>{p}{i < platforms.length - 1 && <span class="chips__sep" aria-hidden="true"> &middot;</span>}</li>)}
           </ul>

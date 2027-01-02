@@ -706,6 +706,11 @@
     gap: 16px;
   }
 
+  /* An odd last fact fills its row instead of leaving a gap beside it. */
+  .fact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .getbar {
     display: none;
   }
